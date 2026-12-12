@@ -1,6 +1,6 @@
-"""Autonomous crypto spot bot (trend-pullback strategy, long only).
+"""Autonomous crypto spot bot, long only.
 
-Run once per invocation; the GitHub Actions workflow calls it hourly.
+Run once per invocation; the GitHub Actions workflow calls it on a schedule.
 
   python -m trading.crypto_bot
 
@@ -9,10 +9,18 @@ portfolio in state/crypto_paper.json. Live mode sends real orders through
 ccxt and needs config mode "live", ALLOW_LIVE=yes, and EXCHANGE_API_KEY /
 EXCHANGE_API_SECRET.
 
-Each run:
-  1. Processes candles that closed since the last run (signals, trailing stops).
-  2. Exits any position whose stop or target the current price has crossed.
-  3. Enters new positions flagged on the latest closed candle, within limits.
+config strategy.type selects the rules:
+
+  "daily_trend" (default since 2026-12, trading/daily_trend.py): once a day,
+      be long a coin while its daily close is above the 200-day average and
+      above the close 90 days ago, otherwise hold cash. Each run re-reads the
+      last closed daily candle and buys or sells so the book matches the rule.
+  "pullback" (trading/strategy.py, the original 4h trend-pullback): processes
+      candles closed since the last run, trails stops, exits on stop/target,
+      enters on the latest closed candle's signal.
+
+Both honour the risk section: max open positions, total exposure cap, and a
+daily-loss halt on new entries.
 """
 
 import datetime as dt
@@ -21,7 +29,7 @@ import os
 import sys
 from pathlib import Path
 
-from trading import strategy
+from trading import daily_trend, strategy
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "crypto.json"
@@ -105,14 +113,84 @@ def equity(state, broker, prices):
 
 def run(cfg, market, broker, state, dry_run=False):
     """market: object with ohlcv(symbol, timeframe) and price(symbol)."""
-    p = {**strategy.DEFAULTS, **cfg.get("strategy", {})}
-    risk = cfg["risk"]
     state.setdefault("positions", {})
     state.setdefault("last_candle", {})
 
     if not cfg.get("trading_enabled", False):
         log({"event": "skip", "reason": "trading_enabled is false (kill switch)"})
         return state
+
+    if cfg.get("strategy", {}).get("type", "pullback") == "daily_trend":
+        return run_daily_trend(cfg, market, broker, state, dry_run)
+    return run_pullback(cfg, market, broker, state, dry_run)
+
+
+def daily_loss(state, eq):
+    """Update the day's start equity and return today's loss in % (>= 0)."""
+    today = now().date().isoformat()
+    if state.get("day") != today:
+        state["day"], state["day_start_equity"] = today, eq
+    return max(0.0, (state["day_start_equity"] - eq) / state["day_start_equity"] * 100)
+
+
+def run_daily_trend(cfg, market, broker, state, dry_run):
+    p = {**daily_trend.DEFAULTS, **cfg.get("strategy", {})}
+    risk = cfg["risk"]
+    cap_pct = min(p["allocation_pct"], p.get("max_position_pct", p["allocation_pct"]))
+
+    prices, wants = {}, {}
+    for symbol in cfg["symbols"]:
+        candles = market.ohlcv(symbol, cfg["timeframe"])[:-1]  # drop the forming day
+        closes = [c[4] for c in candles]
+        want = daily_trend.want_long(closes, len(closes) - 1, p) if closes else None
+        if want is None:
+            log({"event": "skip", "symbol": symbol, "reason": "not enough history"})
+            continue
+        prices[symbol] = market.price(symbol)
+        wants[symbol] = want
+        state["last_candle"][symbol] = candles[-1][0]
+
+    # Exits first: the rule says flat, so sell whatever we hold.
+    for symbol, want in wants.items():
+        if not want and symbol in state["positions"]:
+            exit_position(state, broker, symbol, prices[symbol], "trend_off", dry_run)
+
+    eq = equity(state, broker, prices)
+    loss_pct = daily_loss(state, eq)
+    entries = [s for s, want in wants.items() if want and s not in state["positions"]]
+    if entries and loss_pct >= risk["max_daily_loss_pct"]:
+        log({"event": "halt", "reason": f"daily loss {loss_pct:.2f}% hit limit; no new entries"})
+        entries = []
+
+    for symbol in entries:
+        if len(state["positions"]) >= risk["max_open_positions"]:
+            log({"event": "skip", "symbol": symbol, "reason": "max open positions"})
+            continue
+        exposure = sum(pos["units"] * prices[s] for s, pos in state["positions"].items())
+        room = eq * risk["max_total_exposure_pct"] / 100 - exposure
+        price = prices[symbol]
+        units = min(eq * cap_pct / 100, max(room, 0.0), broker.cash()) / price
+        if units * price < 10:
+            log({"event": "skip", "symbol": symbol, "reason": "risk limits leave no room"})
+            continue
+        log({"event": "buy", "symbol": symbol, "units": round(units, 8), "price": price,
+             "rule": "daily_trend", "dry_run": dry_run})
+        if dry_run:
+            continue
+        filled, fill = broker.buy(symbol, units, price)
+        state["positions"][symbol] = {"units": filled, "entry": fill, "rule": "daily_trend",
+                                      "opened": now().isoformat(timespec="seconds")}
+
+    log({"event": "summary", "mode": cfg["mode"], "strategy": "daily_trend",
+         "equity": round(equity(state, broker, prices), 2), "cash": round(broker.cash(), 2),
+         "open": sorted(state["positions"]), "long_signals": sorted(s for s, w in wants.items() if w),
+         "daily_loss_pct": round(loss_pct, 2)})
+    return state
+
+
+def run_pullback(cfg, market, broker, state, dry_run):
+    p = {**strategy.DEFAULTS, **cfg.get("strategy", {})}
+    risk = cfg["risk"]
 
     prices, signals = {}, []
     for symbol in cfg["symbols"]:
@@ -127,6 +205,8 @@ def run(cfg, market, broker, state, dry_run=False):
         if last_seen == 0:
             new_idx = new_idx[-1:]  # first run: only judge the latest candle
         pos = state["positions"].get(symbol)
+        if pos is not None and "stop" not in pos:
+            pos = None  # opened by the daily-trend rule; leave it to that rule
 
         for i in new_idx:
             if pos is None:
@@ -149,10 +229,7 @@ def run(cfg, market, broker, state, dry_run=False):
         state["last_candle"][symbol] = candles[-1][0]
 
     eq = equity(state, broker, prices)
-    today = now().date().isoformat()
-    if state.get("day") != today:
-        state["day"], state["day_start_equity"] = today, eq
-    loss_pct = max(0.0, (state["day_start_equity"] - eq) / state["day_start_equity"] * 100)
+    loss_pct = daily_loss(state, eq)
     halted = loss_pct >= risk["max_daily_loss_pct"]
     if halted and signals:
         log({"event": "halt", "reason": f"daily loss {loss_pct:.2f}% hit limit; no new entries"})
@@ -205,7 +282,7 @@ class CcxtMarket:
         self.ex = exchange
 
     def ohlcv(self, symbol, timeframe):
-        return self.ex.fetch_ohlcv(symbol, timeframe, limit=400)
+        return self.ex.fetch_ohlcv(symbol, timeframe, limit=400)  # Kraken serves up to 720
 
     def price(self, symbol):
         return float(self.ex.fetch_ticker(symbol)["last"])

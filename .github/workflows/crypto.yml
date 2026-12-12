@@ -2,10 +2,10 @@ name: crypto
 
 on:
   schedule:
-    # Every 15 min. GitHub starts scheduled runs late and drops some under load (the
-    # hourly schedule produced one run in 8 hours), so ask often; each run takes ~30 s.
-    # Signals act on 4h candle closes; stops are checked on every run.
-    - cron: "*/15 * * * *"
+    # Hourly at :07. The daily-trend rule decides once a day on the 00:00 UTC close,
+    # so a run that GitHub starts late or drops is harmless: the next one trades the
+    # same signal. Each run takes ~30 s and commits only when state changed.
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:

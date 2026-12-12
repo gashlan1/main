@@ -5,8 +5,11 @@ description: Install, configure, backtest and tune the XAUUSD (gold) Expert Advi
 
 # MT5 gold trader skill
 
-- EA source: `mt5/XAUUSD_TrendPullback.mq5`
-- Reference logic (same rules, long side): `trading/strategy.py`
+- EA source: `mt5/XAUUSD_DailyTrend.mq5` (current: daily SMA200 + 90-day momentum, long only)
+- Reference logic (same rules): `trading/daily_trend.py`; backtest with
+  `python -m trading.backtest --strategy daily_trend --csv research/data/XAUUSD_H1.csv --fee-pct 0.02 --min-bars-per-day 12`
+- Old EA kept for comparison: `mt5/XAUUSD_TrendPullback.mq5` (rules in `trading/strategy.py`);
+  it lost money on 2022-2026 gold history in every tested setting.
 - The EA runs **inside the user's MT5 terminal** (their PC or a Windows VPS). It can't run on
   GitHub Actions, and this cloud session can't reach their broker.
 
@@ -14,21 +17,24 @@ description: Install, configure, backtest and tune the XAUUSD (gold) Expert Advi
 
 1. **Demo account first.** Never tell the user to attach the EA to a live account until they've
    run it on demo for at least a few weeks and reviewed the results with you.
-2. **Never raise `InpRiskPct` above 1.0 or `InpMaxDailyLossPct` above 3.0** without the user
-   approving the exact number. Gold moves fast; 0.5% risk is the default for a reason.
-3. Any change to entry/exit rules: change `strategy.py` and the EA together so they stay in
+2. **Never raise `InpAllocationPct` above 100 (1x notional, no leverage) or
+   `InpMaxDailyLossPct` above 3.0** without the user approving the exact number. For the old
+   EA the same applies to `InpRiskPct` above 1.0. Never set `InpDisasterStopPct` to 0 unless the
+   user asks.
+3. Any change to entry/exit rules: change `daily_trend.py` and the EA together so they stay in
    sync, and backtest before/after (strategy-lab skill or MT5 Strategy Tester).
 4. You can't compile MQL5 here. After editing the EA, tell the user to press **Compile (F7)** in
    MetaEditor and paste back any errors.
 
 ## Install (walk the user through this)
 
-1. MT5 → **File → Open Data Folder** → `MQL5/Experts/`, copy `XAUUSD_TrendPullback.mq5` in.
+1. MT5 → **File → Open Data Folder** → `MQL5/Experts/`, copy `XAUUSD_DailyTrend.mq5` in.
 2. Open it in MetaEditor (F4), press **Compile**. There should be 0 errors.
 3. In MT5, enable the **Algo Trading** button on the toolbar.
-4. Open an XAUUSD chart (any timeframe; the EA uses `InpTimeframe`, default H1), drag the EA
-   onto it, tick **Allow Algo Trading**, set inputs, click OK.
-5. Check the **Experts** tab for "BUY/SELL ... -> ok" or "Skip: ..." messages.
+4. Open an XAUUSD chart (any timeframe; the EA always reads D1 bars), drag the EA onto it, tick
+   **Allow Algo Trading**, set inputs, click OK. The chart needs 200+ daily bars of history.
+5. Check the **Experts** tab for "BUY ... -> ok", "Daily check: ..." or "Skip: ..." messages.
+   The EA acts once per new daily bar, so a quiet log for a day is normal.
 6. To run 24/5 without their PC on, use a Windows VPS near the broker's server (many brokers
    offer one, or the built-in MQL5 VPS).
 
@@ -36,23 +42,25 @@ Symbol names vary by broker (`XAUUSD`, `XAUUSD.m`, `GOLD`). The EA trades the ch
 
 ## Backtest
 
-- **MT5 Strategy Tester** (Ctrl+R): Expert = XAUUSD_TrendPullback, symbol XAUUSD, H1,
-  "Every tick based on real ticks", at least 2 years. Use *Optimization* sparingly and check the
-  best settings on a later out-of-sample period. Over-optimised settings fail live.
-- **Python cross-check:** export bars (MT5 → View → Symbols → Bars → XAUUSD, H1 → Export) and run
-  `python -m trading.backtest --csv XAUUSD_H1.csv --fee-pct 0.02` with the same parameters
-  (`--params '{"stop_atr":1.5,"target_atr":3.0,"trail_atr":2.0,"risk_pct":0.5}'`).
+- **MT5 Strategy Tester** (Ctrl+R): Expert = XAUUSD_DailyTrend, symbol XAUUSD, D1, "Open prices
+  only" is enough for a daily rule, at least 3 years. Expect about 2 round trips a year, a
+  return in the region of buy-and-hold and a 20-25% max drawdown (the Python study's numbers for
+  2022-2026). Do not optimise the SMA or momentum length on a few years of one market.
+- **Python cross-check:** `python -m trading.backtest --strategy daily_trend --csv research/data/XAUUSD_H1.csv --fee-pct 0.02 --min-bars-per-day 12`
+  reproduces the published study exactly (a unit test asserts it). For the user's own broker
+  data, export bars (MT5 → View → Symbols → Bars → XAUUSD, H1 → Export) and point `--csv` at
+  the file. Expect small differences: broker server time shifts the daily close vs UTC.
 
 ## Inputs that matter most
 
 | Input | Default | Notes |
 |---|---|---|
-| `InpRiskPct` | 0.5 | % equity lost at stop. If lots come out below the broker minimum, the EA skips the trade instead of oversizing. |
-| `InpMaxDailyLossPct` | 2.0 | Closes the position and stops for the day. |
-| `InpMaxSpreadPoints` | 60 | Gold spreads widen at rollover and on news; this blocks entries then. Set it to about 2× the broker's normal spread. |
-| `InpStartHour`/`InpEndHour` | 8–20 | Broker server time; London + New York sessions. |
-| `InpAllowShorts` | false | Mirror short rules. Enable only after testing it. |
-| `InpMagic` | 20261104 | Change if running several copies. |
+| `InpAllocationPct` | 100 | Notional as % of equity when long. 100 = 1x, the study's sizing. Lower it to cut drawdown proportionally. Also capped at `InpMaxMarginPct` of free margin. |
+| `InpMaxDailyLossPct` | 3.0 | Closes the position and stops for the day; the next daily bar re-evaluates and may re-enter. Gold moves 3% in a day a few times a year, so this bites rarely. |
+| `InpDisasterStopPct` | 10 | Server-side stop below entry, there only for a flash crash or a dead terminal. Not trailed. |
+| `InpUseMomentum` | true | Off = plain SMA200 rule (more time in the market, deeper drawdowns in the study). |
+| `InpMaxSpreadPoints` | 60 | Blocks entries when the spread is wide (rollover, news). About 2× the broker's normal spread. |
+| `InpMagic` | 20261212 | Change if running several copies; the old EA uses 20261104. |
 
-High-impact news (US CPI, NFP, FOMC) can gap through stops. Suggest the user disables the EA
-around those releases or lowers risk.
+Weekend and news gaps are part of this strategy: it holds through them. The daily loss lock
+and disaster stop are the only protection, and a gap can fill beyond either.

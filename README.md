@@ -8,21 +8,25 @@ Three autonomous bots, all **paper/demo by default**, each with hard risk limits
 |---|---|---|---|---|
 | Stocks | US ETFs via Alpaca | GitHub Actions, hourly in market hours | `bot/trader.py` | `config.json` |
 | Crypto | BTC, ETH, SOL spot via ccxt (Kraken) | GitHub Actions, hourly | `trading/crypto_bot.py` | `config/crypto.json` |
-| Gold | XAUUSD on MetaTrader 5 | Your MT5 terminal / Windows VPS | `mt5/XAUUSD_TrendPullback.mq5` | EA inputs |
+| Gold | XAUUSD on MetaTrader 5 | Your MT5 terminal / Windows VPS | `mt5/XAUUSD_DailyTrend.mq5` | EA inputs |
 
-Crypto and gold share one strategy (`trading/strategy.py`), a **trend-pullback**: trade only
-with the trend (EMA50 vs EMA200), enter when RSI recovers from a pullback, ATR-based stop and
-target, trailing stop, exit when the trend breaks, and size every trade so a stop-out loses a
-fixed % of equity.
+Crypto and gold share one strategy (`trading/daily_trend.py`), a **daily trend rule**: be long
+while the daily close is above its 200-day average and above the close 90 days ago, otherwise
+hold cash. One decision per day, no profit target, no intraday stop; the position is a fixed
+share of equity (25 % per coin for the crypto bot, 1x notional for the gold EA by default).
+
+The original 4h/1h **trend-pullback** strategy (`trading/strategy.py`, `mt5/XAUUSD_TrendPullback.mq5`)
+is kept for comparison and can be re-enabled with `"strategy": {"type": "pullback"}`.
 
 Claude skills in `.claude/skills/`: `trader` (stocks), `crypto-trader`, `mt5-gold-trader`,
 `strategy-lab` (backtesting and safe tuning).
 
-**Status (2026-11-05):** the first backtests on real 2021–2026 data show the current
-trend-pullback strategy loses money on all four markets, in and out of sample
-(`research/backtests/2026-11-05/report.md`). A daily 200-day trend rule did much better on
-the same data. See `research/IMPROVEMENT_PLAN.md` before changing anything or trading real
-money. The bots stay in paper mode.
+**Status (2026-12-12):** backtests on real 2021–2026 data showed the trend-pullback strategy
+losing money on all four markets, in and out of sample, while the daily 200-day trend rule
+beat it everywhere and beat buy-and-hold on gold (`research/backtests/2026-11-18/`). The crypto
+paper bot and the gold EA now run the daily rule; the paper bot's first live-price results
+start accumulating from here. See `research/IMPROVEMENT_PLAN.md` before changing anything or
+trading real money. The bots stay in paper mode.
 
 ## Crypto bot setup
 
@@ -39,14 +43,15 @@ block US IPs, so GitHub-hosted runners can't reach them.
 ## Gold EA setup (MT5)
 
 1. Open a **demo** account with an MT5 broker.
-2. MT5 → File → Open Data Folder → `MQL5/Experts/`, copy in `mt5/XAUUSD_TrendPullback.mq5`.
+2. MT5 → File → Open Data Folder → `MQL5/Experts/`, copy in `mt5/XAUUSD_DailyTrend.mq5`.
 3. Open it in MetaEditor (F4) and press Compile (F7).
-4. Turn on **Algo Trading**, then drag the EA onto an XAUUSD chart.
-5. Backtest first in the Strategy Tester (Ctrl+R) on 2+ years of H1 data.
+4. Turn on **Algo Trading**, then drag the EA onto an XAUUSD chart (any timeframe; it reads D1).
+5. Backtest first in the Strategy Tester (Ctrl+R) on 3+ years of D1 data.
 6. To run 24/5, host MT5 on a Windows VPS.
 
-Defaults: 0.5% risk per trade, 2% daily loss lock, max 2 trades/day, spread filter, trades
-08:00–20:00 server time, closes before the weekend.
+Defaults: 100 % of equity as notional when long (1x, no leverage), 3 % daily loss lock, 10 %
+disaster stop on the server, spread filter. Expect a 20–25 % drawdown at some point; that is what
+the backtest showed.
 
 ## Stocks bot setup
 
@@ -56,8 +61,9 @@ Add Alpaca **paper** keys as secrets `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`. Liv
 ## Backtesting
 
 ```
-python -m trading.backtest --exchange kraken --symbol BTC/USD --timeframe 4h
-python -m trading.backtest --csv XAUUSD_H1.csv --fee-pct 0.02
+python -m trading.backtest --strategy daily_trend --csv research/data/XAUUSD_H1.csv --fee-pct 0.02 --min-bars-per-day 12
+python -m trading.backtest --strategy daily_trend --csv research/data/BTCUSDT_4h.csv --fee-pct 0.31
+python -m trading.backtest --exchange kraken --symbol BTC/USD --timeframe 4h      # old pullback rule
 ```
 
 ## Tests

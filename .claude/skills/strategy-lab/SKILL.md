@@ -5,13 +5,22 @@ description: Backtest, compare and safely tune trading strategy parameters for t
 
 # Strategy lab skill
 
-Tool: `python -m trading.backtest` (see `--help`). Uses the exact `trading/strategy.py` code
-the crypto bot runs, so a backtest result is the bot's logic, not an approximation.
+Tool: `python -m trading.backtest` (see `--help`). Uses the exact `trading/daily_trend.py` /
+`trading/strategy.py` code the crypto bot runs, so a backtest result is the bot's logic, not an
+approximation.
 
 ```
-python -m trading.backtest --exchange kraken --symbol BTC/USD --timeframe 4h --limit 720
-python -m trading.backtest --csv XAUUSD_H1.csv --fee-pct 0.02 --params '{"stop_atr":1.5}'
+python -m trading.backtest --strategy daily_trend --csv research/data/XAUUSD_H1.csv --fee-pct 0.02 --min-bars-per-day 12
+python -m trading.backtest --strategy daily_trend --csv research/data/BTCUSDT_4h.csv --fee-pct 0.31 --params '{"use_momentum": false}'
+python -m trading.backtest --exchange kraken --symbol BTC/USD --timeframe 4h --limit 720     # old pullback rule
+python -m trading.backtest --csv XAUUSD_H1.csv --fee-pct 0.02 --params '{"stop_atr":1.5}'   # old pullback rule
 ```
+
+`--strategy daily_trend` aggregates intraday CSVs into UTC days (use `--min-bars-per-day 12`
+for gold H1 to drop Sunday stubs) and reproduces `research/backtests/2026-11-18/daily_trend.md`
+to the cent (asserted by `tests/test_daily_trend.py`). Daily-trend params: `sma_days`,
+`momentum_days`, `use_momentum`, `allocation_pct` (100 = the study's single-asset sizing; the
+bot uses 25).
 
 Reports: trades, return %, max drawdown %, win rate, profit factor, avg trade, final equity.
 `--trades` prints every trade.

@@ -108,12 +108,28 @@ drawdown", not "beat the market every year". Position size should scale with vol
    disagree, find out why before live.
 5. Never present backtest or paper results as a forecast. Live results are worse than both.
 
-## 5. Decisions needed
+## 5. Decisions
 
-1. Switch the paper crypto bot to the daily trend rule? (Recommended if the study in §2
-   confirms it on this data.)
-2. Gold: port the daily rule into the MT5 EA, or move gold to OANDA so one Python bot runs
-   both markets?
-3. Hosting: stay on GitHub Actions for paper trading (free, adequate for daily decisions), and
-   only rent a VPS + run Freqtrade before live money. Or rent the VPS now.
-4. Keep or retire the Alpaca stock bot.
+Taken 2026-12-12 (paper/demo only; nothing here trades real money):
+
+1. **Done.** The paper crypto bot runs the daily SMA200 + 90-day momentum rule
+   (`trading/daily_trend.py`, `config/crypto.json` `"type": "daily_trend"`), with the existing
+   caps: 25 % of equity per coin, 60 % total, 3 positions, 3 % daily-loss halt on entries. The
+   backtester's `--strategy daily_trend` reproduces §2's numbers exactly and a unit test pins
+   that. The old pullback rule stays selectable for comparison.
+   `research/portfolio_replay.py` runs the real bot code day by day over 2021-01 to 2026-10
+   for all three coins with these caps: **+182 % with a 30 % max drawdown over the full period
+   (81 round trips), +2.4 % with a 14 % max drawdown out of sample from 2025-01-31**. Compare
+   buy-and-hold BTC: +167 % / 77 %, and the pullback bot: −3 % / 9 %. Volatility-scaled sizing
+   is still open.
+2. **Done, EA route.** `mt5/XAUUSD_DailyTrend.mq5` ports the rule to MT5 (1x notional, 3 %
+   daily loss lock, 10 % disaster stop). It cannot be compiled from this environment: compile
+   in MetaEditor and run it on a demo account first. The OANDA option is not taken for now.
+3. **Stay on GitHub Actions** for paper trading; the crypto workflow now runs hourly because
+   the daily rule tolerates late or dropped runs. VPS + Freqtrade only before live money.
+4. **Open.** The Alpaca stock bot is unchanged: no keys, untested SMA 20/50 strategy. Either
+   add paper keys and run the daily trend study on SPY/QQQ, or retire it.
+
+What to watch next: the paper log should show one `summary` per run with `long_signals`,
+and a `buy`/`sell` only when a coin crosses the rule. Compare the paper equity curve with the
+backtest after three months before discussing live money.
