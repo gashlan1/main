@@ -107,6 +107,13 @@ drawdown", not "beat the market every year". Position size should scale with vol
 4. Paper trade for at least three months and compare the paper log with the backtest; if they
    disagree, find out why before live.
 5. Never present backtest or paper results as a forecast. Live results are worse than both.
+6. **Daily loop (since 2026-12-19).** The `research` Action extends the data snapshot by any
+   newly completed month, reruns the fixed-rule zoo and the walk-forward study, compares the
+   paper log with the rule, and writes `research/notes/<date>.md` (`LATEST.md` is the current
+   one). A rule becomes a proposal only if it is positive out of sample, matches the current
+   rule's share of positive half-years, has no worse worst half-year, and beats its
+   return-to-drawdown ratio (`research/daily_research.py`). Proposals are studied, then paper
+   traded beside the current rule; the note never changes a setting.
 
 ## 5. Decisions
 
@@ -138,6 +145,21 @@ Taken 2026-12-12 (paper/demo only; nothing here trades real money):
    and SuperTrend (10, 3) long/flat are positive in every gold window with lower drawdowns than
    SMA200 but with 16–19 trades; they are candidates for a diversifying second daily rule after
    walk-forward testing, not for a config change now.
+6. **Walk-forward and sizing study, no change yet (2026-12-19).** `research/walk_forward.py`
+   judges every daily rule per calendar half-year. On gold the current rule is positive in 7 of
+   9 half-years (worst −2.5 %). **Volatility-scaled sizing of the same rule** (allocation =
+   15 % target vol / realised 20-day vol, capped at 100 %, 25 % steps, fixed in advance) kept
+   +105 % of the +132 % while cutting the max drawdown from 20.1 % to 6.6 % and was the only
+   rule to pass all four screens (`research/notes/2026-12-19.md`). On crypto the 50 % target cut
+   returns far more than drawdowns, so it is not proposed there. A 3-rule ensemble (SMA200 +
+   momentum, Donchian long-only, SuperTrend long/flat) had the smallest worst half-year on gold
+   (−0.8 %) at a lower return. Next: watch both on the daily note for a month of fresh data,
+   then paper trade the vol-scaled gold rule beside the current one. Data refresh is now
+   incremental (`backtest_runner.py` fetches only months after the snapshot's last bar), which
+   also fixes the monthly `backtest` Action never updating the snapshot once the CSVs existed.
+7. **Branch note.** The Actions run on the default branch, which still has the pullback bot.
+   The daily rule, the zoo, the research Action and the notes exist only on
+   `claude/amazing-goodall-fmqcyz` until that branch is merged.
 
 What to watch next: the paper log should show one `summary` per run with `long_signals`,
 and a `buy`/`sell` only when a coin crosses the rule. Compare the paper equity curve with the

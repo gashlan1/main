@@ -50,9 +50,21 @@ BASE = Path(os.environ.get("BT_BASE", "bt"))
 CODE_DIR = BASE
 
 CRYPTO_SYMBOLS = {"BTC": "BTCUSDT", "ETH": "ETHUSDT", "SOL": "SOLUSDT"}
-CRYPTO_RANGE = ((2021, 1), (2026, 10))
 GOLD_SYMBOL = "XAUUSD"
-GOLD_RANGE = ((2022, 1), (2026, 10))
+
+
+def last_complete_month(today=None):
+    """(year, month) of the last month that has fully ended, so every fetch stops at
+    a month whose archive both data hosts have published."""
+    today = today or datetime.now(timezone.utc).date()
+    y, m = today.year, today.month
+    return (y - 1, 12) if m == 1 else (y, m - 1)
+
+
+# Data windows: fixed starts, the end follows the calendar (last complete month), so the
+# scheduled Actions extend the snapshot each month instead of freezing at a hard-coded date.
+CRYPTO_RANGE = ((2021, 1), last_complete_month())
+GOLD_RANGE = ((2022, 1), last_complete_month())
 GOLD_PLAUSIBLE = (1600.0, 5000.0)  # sanity range for the price scale check
 
 # Live settings. Crypto: strategy.DEFAULTS + config/crypto.json "strategy" block.
@@ -242,21 +254,31 @@ def binance_month(symbol, y, m, tf="4h"):
     return rows, "daily"
 
 
+def months_after(ts_ms, end):
+    """Months from the one that contains ts_ms (re-fetched, it may have been partial) to end."""
+    d = datetime.fromtimestamp(ts_ms / 1000, timezone.utc)
+    return months((d.year, d.month), end)
+
+
 def fetch_crypto(workers=6):
+    """Download Binance 4h klines. If a CSV already exists, only the months from its last
+    bar onwards are fetched and appended (incremental refresh)."""
     log = load_json("fetch_crypto.json") or {}
-    mlist = months(*CRYPTO_RANGE)
     for name, sym in CRYPTO_SYMBOLS.items():
         out = BASE / "data" / MARKETS[name]["csv"]
-        if out.exists() and name in log:
-            continue  # done before a reset
+        have = load_candles(out) if out.exists() else []
+        mlist = months_after(have[-1][0], CRYPTO_RANGE[1]) if have else months(*CRYPTO_RANGE)
+        if have and name in log and mlist[0] > CRYPTO_RANGE[1]:
+            continue  # already covers the last complete month
         with ThreadPoolExecutor(workers) as ex:
             parts = list(ex.map(lambda ym: binance_month(sym, *ym), mlist))
-        rows, dups = dedupe_sort([r for part, _ in parts for r in part])
+        rows, dups = dedupe_sort(have + [r for part, _ in parts for r in part])
         write_candles(out, rows)
         log[name] = {
             "source": "Binance spot klines, https://data.binance.vision (monthly zip archives)",
             "symbol": sym, "interval": "4h",
             "months_requested": f"{mlist[0][0]}-{mlist[0][1]:02d} .. {mlist[-1][0]}-{mlist[-1][1]:02d}",
+            "incremental": bool(have), "refreshed": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
             "months_via_daily_files": [f"{y}-{m:02d}" for (y, m), (_, how) in zip(mlist, parts) if how == "daily"],
             "empty_months": [f"{y}-{m:02d}" for (y, m), (p, _) in zip(mlist, parts) if not p],
             "rows_downloaded": sum(len(p) for p, _ in parts), "duplicates_dropped": dups, "rows": len(rows),
@@ -283,7 +305,7 @@ def gold_raw_path(y, m):
     return BASE / "raw" / "dukascopy" / GOLD_SYMBOL / f"{y}-{m - 1:02d}.bi5"  # 0-based month like the URL
 
 
-def fetch_gold_raw(pause=None, backoff=90.0, max_backoff=900.0, deadline=None):
+def fetch_gold_raw(pause=None, backoff=90.0, max_backoff=900.0, deadline=None, mlist=None):
     """Sequential, paced download: the datafeed answers 429 to bursts, so wait
     DUKA_PAUSE seconds (default 5) between months and back off on errors. Resumable via the raw cache.
     Progress is logged to raw/dukascopy/progress.json."""
@@ -293,7 +315,7 @@ def fetch_gold_raw(pause=None, backoff=90.0, max_backoff=900.0, deadline=None):
     prog_path.parent.mkdir(parents=True, exist_ok=True)
     prog = json.loads(prog_path.read_text()) if prog_path.exists() else {"attempts": []}
     t0, wait = time.time(), backoff
-    for y, m in months(*GOLD_RANGE):
+    for y, m in (mlist or months(*GOLD_RANGE)):
         path = gold_raw_path(y, m)
         if path.exists() and path.stat().st_size:
             continue
@@ -371,11 +393,14 @@ def job_status(name=None):
             | {"alive": _JOBS[n]["thread"].is_alive()} for n in names if n in _JOBS}
 
 
-def parse_gold():
+def parse_gold(mlist=None, have=None):
     """Raw .bi5 months -> data/XAUUSD_H1.csv. Verifies record layout, timestamps and
-    the price scale, then drops flat zero-volume bars (market closed)."""
+    the price scale, then drops flat zero-volume bars (market closed). With mlist/have,
+    only those months are parsed and merged into the existing rows (bars from the first
+    re-fetched month onwards are replaced, so a partial month is completed, not doubled)."""
     recs, info = [], {"missing_months": [], "checks": {}}
-    for y, m in months(*GOLD_RANGE):
+    prev = load_json("fetch_gold.json") or {}
+    for y, m in (mlist or months(*GOLD_RANGE)):
         path = gold_raw_path(y, m)
         if not path.exists():
             info["missing_months"].append(f"{y}-{m:02d}")
@@ -406,6 +431,11 @@ def parse_gold():
         if v == 0:
             zero_vol_moving += 1
         rows.append([ts, o / scale, hi / scale, lo / scale, c / scale, float(v)])
+    if have:
+        first_new = int(datetime(mlist[0][0], mlist[0][1], 1, tzinfo=timezone.utc).timestamp() * 1000)
+        rows = [r for r in have if r[0] < first_new] + rows
+        info["checks"] = {**prev.get("checks", {}), **info["checks"]}
+        info["incremental"] = {"from": f"{mlist[0][0]}-{mlist[0][1]:02d}", "rows_before": len(have)}
     rows, dups = dedupe_sort(rows)
     lo_p, hi_p = min(r[3] for r in rows), max(r[2] for r in rows)
     info.update({
@@ -422,14 +452,21 @@ def parse_gold():
 
 
 def fetch_gold():
-    """Skip when parsed gold data already exists (e.g. seeded from research/data);
-    otherwise download with a time limit (GOLD_DEADLINE seconds, default 1500)."""
-    if (BASE / "data" / MARKETS["XAUUSD"]["csv"]).exists() and load_json("fetch_gold.json"):
-        return "gold data already present; download skipped"
-    prog = fetch_gold_raw(deadline=float(os.environ.get("GOLD_DEADLINE", 1500)))
+    """Download Dukascopy months with a time limit (GOLD_DEADLINE seconds, default 1500).
+    When parsed gold data already exists, only the months from its last bar onwards are
+    downloaded and parsed, and the new rows are appended (incremental refresh)."""
+    out = BASE / "data" / MARKETS["XAUUSD"]["csv"]
+    have = load_candles(out) if out.exists() and load_json("fetch_gold.json") else []
+    if have:
+        mlist = months_after(have[-1][0], GOLD_RANGE[1])
+        if mlist[0] > GOLD_RANGE[1]:
+            return "gold data already covers the last complete month; download skipped"
+    else:
+        mlist = months(*GOLD_RANGE)
+    prog = fetch_gold_raw(deadline=float(os.environ.get("GOLD_DEADLINE", 1500)), mlist=mlist)
     if not prog.get("done"):
         raise RuntimeError(f"gold download incomplete after the deadline: {gold_status()}")
-    return parse_gold()
+    return parse_gold(mlist=mlist, have=have)
 
 
 # ----------------------------------------------------------------------------- data description

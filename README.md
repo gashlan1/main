@@ -70,6 +70,11 @@ python research/strategy_zoo.py    # other strategy families (Donchian, SuperTre
 What the best-selling MT5 gold EAs and copy-trade signals do, and how those families did on
 our data: `research/STRATEGY_SURVEY.md` (2026-12-19).
 
+Daily improvement loop: the **research** Action refreshes the data snapshot, reruns the fixed-rule
+studies (`research/strategy_zoo.py`, `research/walk_forward.py`), checks the paper log against
+the rule (`research/paper_vs_backtest.py`) and writes `research/notes/LATEST.md` with any rule
+that passed the pre-registered screens. It proposes; it never changes a setting.
+
 ## Tests
 
 ```

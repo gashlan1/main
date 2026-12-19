@@ -67,3 +67,16 @@ with full / in-sample / out-of-sample columns. Add a new family by adding a func
 `DAILY_RULES` or a parameter set to `SESSION_RULES` with its parameters fixed in advance, run it
 on every window, and record the source of the rule. Do not tune a zoo rule and then present
 the tuned number; that is the grid search's job, with its own out-of-sample check.
+
+## Daily research note
+
+`research/daily_research.py` (run by the **research** Action every day at 03:17 UTC) writes
+`research/notes/<date>.md` and `research/notes/LATEST.md`: data coverage, paper-bot status and
+run gaps (`research/paper_vs_backtest.py`), the walk-forward stability table
+(`research/walk_forward.py`, calendar half-years), and a candidate screen of every daily rule
+against the current one. Start a review by reading `research/notes/LATEST.md`. A **bold** rule
+passed all four screens (positive out of sample; positive-period share and worst period no
+worse than the current rule; higher return-to-drawdown). That is a proposal to study and paper
+trade beside the current rule, never a reason to edit `config/` or the EA inputs on its own.
+The data refresh is incremental: `backtest_runner.py fetch-crypto fetch-gold` downloads only
+months after the snapshot's last bar.

@@ -250,8 +250,49 @@ def rule_supertrend(daily, p):
     return want
 
 
+def rule_ensemble(daily, p):
+    """Equal-weight vote of three slow rules (SMA200+momentum, Donchian 20/10 long-only,
+    SuperTrend 10/3 long/flat): allocation = share of rules that are long (0, 1/3, 2/3, 1).
+    The members enter and exit at different times, so the blend holds smaller positions
+    around turning points instead of flipping 100% at once."""
+    members = [rule_sma200_mom(daily, {}), rule_donchian(daily, {"shorts": False}), rule_supertrend(daily, {})]
+
+    def want(i):
+        votes = [m(i) for m in members]
+        if any(v is None for v in votes):
+            return None
+        return round(sum(1 for v in votes if v == 1) / len(votes), 4)
+    return want
+
+
+def rule_sma200_mom_volscaled(daily, p):
+    """SMA200+momentum with volatility-scaled size: when the rule is long, allocate
+    target_vol / realised 20-day volatility (annualised), capped at 100%, in steps of 25%
+    so the position is not resized every day. target_vol is a fixed input (gold 15%,
+    crypto 50%), not fitted."""
+    base = rule_sma200_mom(daily, {})
+    closes = [d[4] for d in daily]
+    target = p.get("target_vol", 0.15)
+    rets = [0.0] + [math.log(closes[i] / closes[i - 1]) for i in range(1, len(closes))]
+
+    def want(i):
+        w = base(i)
+        if not w:
+            return w
+        window = rets[i - 19:i + 1]
+        m = sum(window) / 20
+        vol = math.sqrt(sum((r - m) ** 2 for r in window) / 19) * math.sqrt(365)
+        if vol <= 0:
+            return 1
+        alloc = min(1.0, target / vol)
+        return max(0.25, math.floor(alloc * 4) / 4)
+    return want
+
+
 DAILY_RULES = {
     "sma200_mom (current bot)": (rule_sma200_mom, {}),
+    "sma200_mom_volscaled": (rule_sma200_mom_volscaled, {"target_vol": "per-market"}),
+    "ensemble_3_slow_rules": (rule_ensemble, {}),
     "ma_cross_50_200": (rule_ma_cross, {}),
     "donchian_20_10_long_short": (rule_donchian, {"shorts": True}),
     "donchian_20_10_long_only": (rule_donchian, {"shorts": False}),
@@ -264,14 +305,19 @@ DAILY_RULES = {
 
 def run_daily(daily, want, fee_pct, start_idx):
     """Decision at day i close -> position held from day i+1 open. Equity marked on
-    daily closes from start_idx. Returns summarize() + exposure."""
+    daily closes from start_idx. Returns summarize() + exposure.
+
+    want(i) returns the target allocation for the next day: +1 (100% long), -1 (100%
+    short), 0 (cash), a fraction such as 0.5 (50% long), or None (not enough history).
+    A change of allocation closes the position and reopens it at the new size (one
+    round trip in the trade list), so fractional rules pay fees on every resize."""
     fee = fee_pct / 100
     equity, pos, trades, curve, in_market = START_EQUITY, None, [], [], 0
     pending = None
     for i in range(start_idx, len(daily)):
         d = daily[i]
         price = d[1]
-        if pending is not None and (pos is None or pos["dir"] != pending):
+        if pending is not None and (pos is None or pos["alloc"] != pending):
             if pos is not None:
                 pnl = pos["dir"] * pos["units"] * (price - pos["entry"]) - pos["units"] * price * fee
                 equity += pnl
@@ -279,9 +325,10 @@ def run_daily(daily, want, fee_pct, start_idx):
                                "entry": pos["entry"], "exit": price, "pnl": round(pnl, 2)})
                 pos = None
             if pending != 0 and equity > 0:
-                units = equity / price
+                units = equity * abs(pending) / price
                 equity -= units * price * fee
-                pos = {"dir": pending, "units": units, "entry": price, "time": d[0]}
+                pos = {"dir": 1 if pending > 0 else -1, "alloc": pending, "units": units,
+                       "entry": price, "time": d[0]}
         pending = None
         w = want(i)
         if w is not None:
@@ -298,6 +345,8 @@ def run_daily(daily, want, fee_pct, start_idx):
     r = summarize(trades, curve, START_EQUITY)
     r["exposure_pct"] = round(in_market / max(1, len(curve)) * 100, 1)
     r["days"] = len(curve)
+    r["curve"] = curve
+    r["curve_ts"] = [d[0] for d in daily[start_idx:]]
     return r
 
 
@@ -310,9 +359,14 @@ def warm_daily_windows(daily, split):
     return out
 
 
-def run_daily_family(daily, fee_pct, split):
+TARGET_VOL = {"XAUUSD": 0.15}  # annualised; crypto markets use 0.50
+
+
+def run_daily_family(daily, fee_pct, split, market=None):
     results = {}
     for name, (factory, p) in DAILY_RULES.items():
+        if p.get("target_vol") == "per-market":
+            p = {**p, "target_vol": TARGET_VOL.get(market, 0.50)}
         results[name] = {}
         for wname, window, start in warm_daily_windows(daily, split):
             want = factory(window, p)
@@ -550,7 +604,7 @@ def run_session_family(bars, fee_pct, split):
 # ------------------------------------------------------------------------ report
 
 def strip(res):
-    return {k: v for k, v in res.items() if k != "trade_list"}
+    return {k: v for k, v in res.items() if k not in ("trade_list", "curve", "curve_ts")}
 
 
 def cell(r):
@@ -602,7 +656,7 @@ def main():
         bars = load_candles(DATA / fname)
         sp = split_ts(split)
         daily = to_daily(bars, min_bars)
-        res = {"daily rules": run_daily_family(daily, fee, sp)}
+        res = {"daily rules": run_daily_family(daily, fee, sp, market=name)}
         if name == "XAUUSD":
             res["session rules (H1)"] = run_session_family(bars, fee, sp)
         all_results[name] = res
