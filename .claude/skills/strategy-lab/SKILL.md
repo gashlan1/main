@@ -55,3 +55,15 @@ vs the pullback bot) into `daily_trend.md`. Findings and the improvement roadmap
 `research/IMPROVEMENT_PLAN.md`; update it when a study changes the picture. Rules for any new
 study: fix the rules before running, report every window including the losing ones, flag
 windows with few trades, and never fill a gap with an estimate.
+
+## Strategy zoo (other families, fixed rules)
+
+`python research/strategy_zoo.py` runs the strategy families found in the MQL5 gold-EA /
+copy-trade survey (`research/STRATEGY_SURVEY.md`) as fixed rules on the data snapshot: daily
+Donchian 20/10 and 55/20, SMA 50/200 cross, SuperTrend (10, 3), Bollinger mean reversion with a
+trend filter, plus gold-H1 session breakouts (Asian range, EMA100-filtered, and two published
+rule sets replicated as written). It writes `research/backtests/<date>/strategy_zoo.{md,json}`
+with full / in-sample / out-of-sample columns. Add a new family by adding a function to
+`DAILY_RULES` or a parameter set to `SESSION_RULES` with its parameters fixed in advance, run it
+on every window, and record the source of the rule. Do not tune a zoo rule and then present
+the tuned number; that is the grid search's job, with its own out-of-sample check.

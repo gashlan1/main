@@ -129,6 +129,15 @@ Taken 2026-12-12 (paper/demo only; nothing here trades real money):
    the daily rule tolerates late or dropped runs. VPS + Freqtrade only before live money.
 4. **Open.** The Alpaca stock bot is unchanged: no keys, untested SMA 20/50 strategy. Either
    add paper keys and run the daily trend study on SPY/QQQ, or retire it.
+5. **Surveyed, no change (2026-12-19).** The strategy families behind the top MQL5 gold EAs and
+   copy-trade signals were written down from their public pages and run as fixed rules on our
+   data (`research/STRATEGY_SURVEY.md`, `research/strategy_zoo.py`,
+   `research/backtests/2026-12-19/strategy_zoo.md`). The intraday Asian-range breakout family
+   that most gold EAs sell loses after fees on H1 bid data (PF ≈ 1.05 over ~1,000 trades); the
+   two published rule sets that claim PF 1.38–1.47 did not reproduce. Donchian 20/10 long-only
+   and SuperTrend (10, 3) long/flat are positive in every gold window with lower drawdowns than
+   SMA200 but with 16–19 trades; they are candidates for a diversifying second daily rule after
+   walk-forward testing, not for a config change now.
 
 What to watch next: the paper log should show one `summary` per run with `long_signals`,
 and a `buy`/`sell` only when a coin crosses the rule. Compare the paper equity curve with the

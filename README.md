@@ -64,7 +64,11 @@ Add Alpaca **paper** keys as secrets `ALPACA_API_KEY` / `ALPACA_SECRET_KEY`. Liv
 python -m trading.backtest --strategy daily_trend --csv research/data/XAUUSD_H1.csv --fee-pct 0.02 --min-bars-per-day 12
 python -m trading.backtest --strategy daily_trend --csv research/data/BTCUSDT_4h.csv --fee-pct 0.31
 python -m trading.backtest --exchange kraken --symbol BTC/USD --timeframe 4h      # old pullback rule
+python research/strategy_zoo.py    # other strategy families (Donchian, SuperTrend, session breakouts) on the same data
 ```
+
+What the best-selling MT5 gold EAs and copy-trade signals do, and how those families did on
+our data: `research/STRATEGY_SURVEY.md` (2026-12-19).
 
 ## Tests
 
