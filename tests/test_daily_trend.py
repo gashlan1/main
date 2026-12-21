@@ -158,3 +158,81 @@ class BotTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def noisy_series(n=400, start=100.0, drift=0.2, wiggle=0.0):
+    """Trending daily candles with an alternating-sign wiggle of `wiggle` x price."""
+    out, prev = [], start
+    for i in range(n):
+        close = (start + drift * i) * (1 + wiggle * (1 if i % 2 else -1))
+        out.append([i * DAY, prev, max(prev, close) + 0.5, min(prev, close) - 0.5, close, 1.0])
+        prev = close
+    return out
+
+
+class VolScalingTest(unittest.TestCase):
+    """vol_target_pct sizing must match research/strategy_zoo.py rule_sma200_mom_volscaled."""
+
+    def test_off_by_default_and_full_size_when_calm(self):
+        closes = [c[4] for c in daily_series()]
+        self.assertEqual(daily_trend.vol_allocation_pct(closes, 399, P), 100.0)
+        p = {**P, "vol_target_pct": 15.0}
+        self.assertEqual(daily_trend.vol_allocation_pct(closes, 399, p), 100.0)   # calm: full size
+        self.assertIsNone(daily_trend.vol_allocation_pct(closes, 10, p))           # window not full
+
+    def test_wild_market_hits_floor_and_steps(self):
+        p = {**P, "vol_target_pct": 15.0}
+        wild = [c[4] for c in noisy_series(wiggle=0.03)]
+        self.assertEqual(daily_trend.vol_allocation_pct(wild, 399, p), 25.0)
+        mid = [c[4] for c in noisy_series(wiggle=0.004)]
+        a = daily_trend.vol_allocation_pct(mid, 399, p)
+        self.assertIn(a, (25.0, 50.0, 75.0))
+        self.assertLessEqual(a, P["allocation_pct"])
+        # scaling never raises the allocation above allocation_pct
+        self.assertEqual(daily_trend.vol_allocation_pct(mid, 399, {**p, "allocation_pct": 20.0}), 20.0)
+
+    def test_matches_strategy_zoo_arithmetic(self):
+        try:
+            import sys
+            sys.path.insert(0, str(ROOT / "research"))
+            import strategy_zoo as zoo
+        except ImportError:
+            self.skipTest("research package not importable")
+        candles = noisy_series(wiggle=0.006)
+        closes = [c[4] for c in candles]
+        want = zoo.rule_sma200_mom_volscaled(candles, {"target_vol": 0.15})
+        p = {**P, "vol_target_pct": 15.0}
+        for i in range(260, 400):
+            w = want(i)
+            if w:
+                self.assertAlmostEqual(w * 100, daily_trend.vol_allocation_pct(closes, i, p))
+
+    def test_backtest_resizes_and_never_exceeds_fixed_size(self):
+        # calm first, then a wild patch, then calm: the allocation must step down and back up
+        candles = noisy_series(wiggle=0.0)[:300] + noisy_series(wiggle=0.03)[300:350] + noisy_series(wiggle=0.0)[350:]
+        fixed = backtest.run_daily_backtest(candles, fee_pct=0.0)
+        scaled = backtest.run_daily_backtest(candles, {"vol_target_pct": 15.0}, fee_pct=0.0)
+        self.assertEqual(fixed["resizes"], 0)
+        self.assertGreater(scaled["resizes"], 0)
+        self.assertLess(scaled["max_drawdown_pct"], fixed["max_drawdown_pct"] + 1e-9)
+        self.assertLessEqual(scaled["return_pct"], fixed["return_pct"])
+
+    def test_published_vol_scaled_gold_numbers(self):
+        """Gold 2022-2026, vol target 15 %: the numbers quoted in IMPROVEMENT_PLAN.md decision 8."""
+        gold = ROOT / "research" / "data" / "XAUUSD_H1.csv"
+        if not gold.exists():
+            self.skipTest("research data snapshot not present")
+        r = backtest.run_daily_backtest(backtest.load_csv(gold), {"vol_target_pct": 15.0},
+                                        fee_pct=0.02, min_bars_per_day=12)
+        self.assertEqual((r["return_pct"], r["max_drawdown_pct"], r["trades"]), (108.59, 6.55, 8))
+
+    def test_bot_entry_uses_vol_allocation(self):
+        crypto_bot.log = lambda e: None
+        state = {"cash": 10_000.0, "positions": {}}
+        broker = crypto_bot.PaperBroker(state, fee_pct=0.1, slippage_pct=0.0)
+        c = cfg(strategy={"type": "daily_trend", "allocation_pct": 100.0, "max_position_pct": 100.0,
+                          "vol_target_pct": 15.0})
+        c["risk"]["max_total_exposure_pct"] = 100.0
+        crypto_bot.run(c, FakeMarket(noisy_series(wiggle=0.03)), broker, state)
+        pos = state["positions"]["BTC/USD"]
+        self.assertAlmostEqual(pos["units"] * pos["entry"], 2_500.0, delta=5)   # floor 25 %

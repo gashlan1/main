@@ -49,9 +49,12 @@ block US IPs, so GitHub-hosted runners can't reach them.
 5. Backtest first in the Strategy Tester (Ctrl+R) on 3+ years of D1 data.
 6. To run 24/5, host MT5 on a Windows VPS.
 
-Defaults: 100 % of equity as notional when long (1x, no leverage), 3 % daily loss lock, 10 %
-disaster stop on the server, spread filter. Expect a 20–25 % drawdown at some point; that is what
-the backtest showed.
+Defaults (`mt5/XAUUSD_DailyTrend.set`): up to 100 % of equity as notional when long (1x, no
+leverage), scaled down to a 15 % volatility target in 25 % steps, 3 % daily loss lock, 10 %
+disaster stop on the server, spread filter. On 2022–2026 history the vol-scaled version returned
++109 % with a 6.5 % max drawdown against +132 % / 20 % for the fixed size
+(`research/backtests/2026-12-21/vol_scaling.md`); set `InpVolTargetPct = 0` for the fixed size.
+Backtests are not forecasts. Before any money, including demo, follow `mt5/VALIDATION.md`.
 
 ## Stocks bot setup
 

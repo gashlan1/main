@@ -138,10 +138,11 @@ def run_daily_trend(cfg, market, broker, state, dry_run):
     risk = cfg["risk"]
     cap_pct = min(p["allocation_pct"], p.get("max_position_pct", p["allocation_pct"]))
 
-    prices, wants = {}, {}
+    prices, wants, closes_by_symbol = {}, {}, {}
     for symbol in cfg["symbols"]:
         candles = market.ohlcv(symbol, cfg["timeframe"])[:-1]  # drop the forming day
         closes = [c[4] for c in candles]
+        closes_by_symbol[symbol] = closes
         want = daily_trend.want_long(closes, len(closes) - 1, p) if closes else None
         if want is None:
             log({"event": "skip", "symbol": symbol, "reason": "not enough history"})
@@ -169,7 +170,11 @@ def run_daily_trend(cfg, market, broker, state, dry_run):
         exposure = sum(pos["units"] * prices[s] for s, pos in state["positions"].items())
         room = eq * risk["max_total_exposure_pct"] / 100 - exposure
         price = prices[symbol]
-        units = min(eq * cap_pct / 100, max(room, 0.0), broker.cash()) / price
+        # Vol scaling (strategy.vol_target_pct > 0, off by default for crypto) only
+        # sizes the entry; the crypto bot does not resize open positions.
+        alloc = daily_trend.vol_allocation_pct(closes_by_symbol[symbol], len(closes_by_symbol[symbol]) - 1, p)
+        alloc_cap = min(cap_pct, alloc if alloc is not None else cap_pct)
+        units = min(eq * alloc_cap / 100, max(room, 0.0), broker.cash()) / price
         if units * price < 10:
             log({"event": "skip", "symbol": symbol, "reason": "risk limits leave no room"})
             continue
