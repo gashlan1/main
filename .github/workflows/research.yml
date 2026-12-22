@@ -1,0 +1,62 @@
+name: research
+
+# Daily improvement loop (paper only, changes no bot setting):
+#  1. extend the data snapshot by any newly completed month (Binance 4h, Dukascopy H1),
+#  2. rerun the fixed-rule strategy zoo and the walk-forward stability study,
+#  3. compare the paper bot's log with the rule it should have followed,
+#  4. write research/notes/<date>.md with the candidates that passed the pre-registered screens.
+# A human reads the note; nothing here edits config/ or mt5/.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"   # daily 03:17 UTC, after the 00:00 UTC daily close and the hourly bot runs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -t .
+      - name: Restore download cache
+        uses: actions/cache@v4
+        with:
+          path: bt/raw
+          key: bt-raw-${{ github.run_id }}
+          restore-keys: bt-raw-
+      - name: Seed the work directory from the repo snapshot
+        run: |
+          mkdir -p bt/data bt/results
+          cp research/data/*.csv bt/data/ && cp research/data/fetch_*.json bt/results/
+      - name: Refresh data (only months after the snapshot's last bar)
+        id: refresh
+        continue-on-error: true
+        env:
+          DUKA_PAUSE: "5"
+          GOLD_DEADLINE: "1500"
+        run: python research/backtest_runner.py --code-dir . --base bt fetch-crypto fetch-gold
+      - name: Copy refreshed data back
+        if: steps.refresh.outcome == 'success'
+        run: cp bt/data/*.csv bt/results/fetch_*.json research/data/
+      - name: Daily research note
+        run: python research/daily_research.py
+      - name: Commit note and data
+        run: |
+          git config user.name "trader-bot"
+          git config user.email "trader-bot@users.noreply.github.com"
+          git add research/notes research/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Research note $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done

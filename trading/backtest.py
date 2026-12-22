@@ -1,7 +1,12 @@
-"""Backtest the trend-pullback strategy on exchange data or a CSV.
+"""Backtest the trend-pullback or the daily-trend strategy on exchange data or a CSV.
 
   python -m trading.backtest --exchange kraken --symbol BTC/USD --timeframe 4h
   python -m trading.backtest --csv XAUUSD_H1.csv            # e.g. exported from MT5
+  python -m trading.backtest --strategy daily_trend --csv XAUUSD_H1.csv --min-bars-per-day 12
+
+--strategy daily_trend aggregates intraday candles into UTC days (or takes daily
+candles as they are) and runs trading/daily_trend.py: signal at the daily close,
+fill at the next day's open, allocation_pct of equity when long.
 
 CSV columns: time,open,high,low,close[,volume] (header row optional; MT5's
 tab-separated <DATE> <TIME> export is also accepted).
@@ -17,7 +22,7 @@ import json
 import math
 from datetime import datetime
 
-from trading import strategy
+from trading import daily_trend, strategy
 
 
 def run_backtest(candles, params=None, equity=10_000.0, fee_pct=0.1):
@@ -57,6 +62,81 @@ def run_backtest(candles, params=None, equity=10_000.0, fee_pct=0.1):
         curve.append(mark)
 
     return summarize(trades, curve, start_equity)
+
+
+def run_daily_backtest(candles, params=None, equity=10_000.0, fee_pct=0.1, min_bars_per_day=1):
+    """Daily trend rule (trading/daily_trend.py) on intraday or daily candles.
+
+    Same mechanics as research/daily_trend_study.py: the decision is read at the
+    daily close and filled at the next day's open; one fee per side; the equity
+    curve (and so max drawdown) is marked on daily closes.
+
+    With vol_target_pct > 0 the allocation can change while long. The position is
+    then resized at the next open to the new allocation (fee on the traded part
+    only, as the EA does with a partial close or an add). One trade in the list
+    is one long spell from first entry to full exit; its pnl includes every
+    resize, and `resizes` counts them.
+    """
+    p = {**daily_trend.DEFAULTS, **(params or {})}
+    daily = daily_trend.to_daily(candles, min_bars_per_day)
+    closes = [d[4] for d in daily]
+    sma_values = daily_trend.sma(closes, p["sma_days"])
+    fee = fee_pct / 100
+    start_equity = equity
+    cash, position, pending = equity, None, None
+    trades, curve = [], []
+    resizes = 0
+
+    for i, d in enumerate(daily):
+        o, c = d[1], d[4]
+        if pending is not None:
+            held = position["units"] if position else 0.0
+            equity_now = cash + held * o
+            target = daily_trend.position_units(equity_now, o, p, pending) if pending > 0 else 0.0
+            if target > held:                      # buy the difference
+                spend = (target - held) * o
+                cash -= spend
+                bought = (target - held) * (1 - fee)
+                if position is None:
+                    position = {"entry": o, "units": bought, "cost": spend, "time": d[0],
+                                "realised": 0.0, "alloc": pending}
+                else:
+                    position["units"] += bought
+                    position["cost"] += spend
+                    position["alloc"] = pending
+                    resizes += 1
+            elif position is not None and target < held - 1e-12:   # sell the difference
+                sold = held - target
+                proceeds = sold * o * (1 - fee)
+                cash += proceeds
+                basis = position["cost"] * sold / held
+                position["realised"] += proceeds - basis
+                position["cost"] -= basis
+                position["units"] -= sold
+                if target <= 0 or position["units"] <= 1e-12:
+                    trades.append({"entry_time": position["time"], "exit_time": d[0],
+                                   "entry": position["entry"], "exit": o,
+                                   "pnl": position["realised"], "reason": "trend_off"})
+                    position = None
+                else:
+                    position["alloc"] = pending
+                    resizes += 1
+        pending = None
+        curve.append(cash + (position["units"] * c if position else 0.0))
+
+        want = daily_trend.want_long(closes, i, p, sma_values)
+        if want:
+            alloc = daily_trend.vol_allocation_pct(closes, i, p)
+            if alloc is not None and (position is None or abs(alloc - position["alloc"]) > 1e-9):
+                pending = alloc
+        elif want is False and position is not None:
+            pending = 0.0
+
+    result = summarize(trades, curve, start_equity)
+    result["daily_candles"] = len(daily)
+    result["open_at_end"] = position is not None
+    result["resizes"] = resizes
+    return result
 
 
 def summarize(trades, curve, start_equity):
@@ -115,11 +195,23 @@ def main():
     ap.add_argument("--limit", type=int, default=720)
     ap.add_argument("--fee-pct", type=float, default=0.1)
     ap.add_argument("--params", default="{}", help='JSON overrides, e.g. \'{"stop_atr": 1.5}\'')
+    ap.add_argument("--strategy", choices=["pullback", "daily_trend"], default="pullback")
+    ap.add_argument("--min-bars-per-day", type=int, default=1,
+                    help="daily_trend only: drop days with fewer intraday candles (gold H1: 12)")
+    ap.add_argument("--vol-target-pct", type=float, default=None,
+                    help="daily_trend only: volatility-scaled sizing target (annualised %%); 0 = fixed size")
     ap.add_argument("--trades", action="store_true", help="print every trade")
     a = ap.parse_args()
 
     candles = load_csv(a.csv) if a.csv else fetch(a.exchange, a.symbol, a.timeframe, a.limit)
-    result = run_backtest(candles, json.loads(a.params), fee_pct=a.fee_pct)
+    if a.strategy == "daily_trend":
+        params = json.loads(a.params)
+        if a.vol_target_pct is not None:
+            params["vol_target_pct"] = a.vol_target_pct
+        result = run_daily_backtest(candles, params, fee_pct=a.fee_pct,
+                                    min_bars_per_day=a.min_bars_per_day)
+    else:
+        result = run_backtest(candles, json.loads(a.params), fee_pct=a.fee_pct)
     trades = result.pop("trade_list")
     print(json.dumps({"candles": len(candles), **result}, indent=2))
     if a.trades:
