@@ -348,17 +348,27 @@
    "increasing": true,
    "hourly_offsets": true,
    "inside_month": true
+  },
+  "2026-11": {
+   "records": 720,
+   "increasing": true,
+   "hourly_offsets": true,
+   "inside_month": true
   }
  },
+ "incremental": {
+  "from": "2026-10",
+  "rows_before": 28585
+ },
  "source": "Dukascopy datafeed, BID_candles_hour_1.bi5 per month (XAUUSD, UTC)",
- "records": 42360,
+ "records": 1464,
  "bad_ohlc_order": 0,
- "raw_median_close": 2345634,
+ "raw_median_close": 4043324,
  "price_scale": 1000,
- "flat_zero_volume_dropped": 13775,
+ "flat_zero_volume_dropped": 480,
  "zero_volume_but_moving_kept": 0,
  "duplicates_dropped": 0,
- "rows": 28585,
+ "rows": 29065,
  "price_min": 1614.71,
  "price_max": 5596.805,
  "outside_plausible_range": 632,
