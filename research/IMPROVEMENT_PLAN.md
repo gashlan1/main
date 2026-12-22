@@ -173,6 +173,9 @@ Taken 2026-12-12 (paper/demo only; nothing here trades real money):
    The EA default changes a strategy parameter, so the user can set `InpVolTargetPct = 0` to
    get the previous behaviour; the hard caps (100 % allocation, 3 % daily loss, 1 % risk on the
    old EA) are untouched. Validation steps before demo or live money: `mt5/VALIDATION.md`.
+   **User approved the 15 % default on 2026-12-22** ("do what's better"); it is settled, not a
+   proposal. Changing the target, step or floor again needs a new before/after backtest and
+   the user's explicit yes.
 
 What to watch next: the paper log should show one `summary` per run with `long_signals`,
 and a `buy`/`sell` only when a coin crosses the rule. Compare the paper equity curve with the
