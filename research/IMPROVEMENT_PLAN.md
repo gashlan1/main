@@ -163,7 +163,7 @@ Taken 2026-12-12 (paper/demo only; nothing here trades real money):
 8. **Vol-scaled sizing shipped to the gold EA (2026-12-21).** The one candidate that passed all
    four screens on 2026-12-19 is now in `trading/daily_trend.py` (`vol_target_pct`,
    `vol_lookback`, `vol_step_pct`, `vol_floor_pct`), in `trading/backtest.py` (positions are
-   resized at the next open, fee on the traded part) and in `mt5/XAUUSD_DailyTrend.mq5` 1.10
+   resized at the next open, fee on the traded part) and in `mt5/XAUUSD_DailyTrend.mq5` 1.11
    (`InpVolTargetPct` 15, partial close / add when the 25 % step changes, step remembered in a
    terminal global so a restart never trades). Old vs new on 2022-2026 gold, $10,000, 0.02 %
    fee: fixed size +132.4 % / max DD 20.1 % / 8 round trips; 15 % target +108.6 % / 6.5 % / 8

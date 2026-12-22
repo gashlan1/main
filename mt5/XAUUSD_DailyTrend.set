@@ -1,4 +1,4 @@
-; XAUUSD_DailyTrend 1.10 - Strategy Tester / chart inputs
+; XAUUSD_DailyTrend 1.11 - Strategy Tester / chart inputs
 ; Load in MT5: EA inputs dialog -> Load. These are the defaults the
 ; Python reference (trading/daily_trend.py) and the 2022-2026 study used.
 ; Format: name=value||start||step||stop||optimise(Y/N). Optimisation is
