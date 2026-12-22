@@ -357,15 +357,15 @@
   }
  },
  "incremental": {
-  "from": "2026-10",
-  "rows_before": 28585
+  "from": "2026-11",
+  "rows_before": 29065
  },
  "source": "Dukascopy datafeed, BID_candles_hour_1.bi5 per month (XAUUSD, UTC)",
- "records": 1464,
+ "records": 720,
  "bad_ohlc_order": 0,
- "raw_median_close": 4043324,
+ "raw_median_close": 3870775,
  "price_scale": 1000,
- "flat_zero_volume_dropped": 480,
+ "flat_zero_volume_dropped": 240,
  "zero_volume_but_moving_kept": 0,
  "duplicates_dropped": 0,
  "rows": 29065,

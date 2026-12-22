@@ -14,7 +14,7 @@ Automated. Fixed rules, no fitting, no bot setting changed. Past results are not
 ## Paper crypto bot
 
 - Mode **paper**, strategy `daily_trend`, equity **10000**, cash 10000, open positions 0, trades logged 0.
-- Runs: 143 total, 28 in the last 7 days, longest gap 19.5 h, gaps over 26 h: 0, hours since last run: 5.5.
+- Runs: 145 total, 29 in the last 7 days, longest gap 11.8 h, gaps over 26 h: 0, hours since last run: 3.6.
 - Rule vs bot on days the snapshot covers: 206 agree, 64 disagree.
 
 ## Candidate screen (daily rules vs the current SMA200 + momentum rule)
