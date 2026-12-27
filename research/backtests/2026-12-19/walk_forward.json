@@ -1,0 +1,3014 @@
+{
+ "generated": "2026-12-19",
+ "period": "H",
+ "results": {
+  "BTC": {
+   "sma200_mom (current bot)": {
+    "full": {
+     "trades": 28,
+     "return_pct": 133.13,
+     "max_drawdown_pct": 38.64,
+     "win_rate_pct": 32.1,
+     "profit_factor": 2.75,
+     "avg_trade": 507.88,
+     "final_equity": 23312.68,
+     "exposure_pct": 48.3,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      -32.77
+     ],
+     [
+      "2022-H1",
+      0.0
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      37.29
+     ],
+     [
+      "2023-H2",
+      19.44
+     ],
+     [
+      "2024-H1",
+      54.36
+     ],
+     [
+      "2024-H2",
+      23.11
+     ],
+     [
+      "2025-H1",
+      7.58
+     ],
+     [
+      "2025-H2",
+      4.99
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -1.48
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 6,
+     "positive_share_pct": 55.0,
+     "median_pct": 4.99,
+     "worst_pct": -32.77,
+     "best_pct": 54.36
+    },
+    "first_day": "2021-07-19"
+   },
+   "sma200_mom_volscaled": {
+    "full": {
+     "trades": 91,
+     "return_pct": 61.91,
+     "max_drawdown_pct": 29.31,
+     "win_rate_pct": 48.4,
+     "profit_factor": 1.61,
+     "avg_trade": 91.35,
+     "final_equity": 16191.47,
+     "exposure_pct": 48.3,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      -27.26
+     ],
+     [
+      "2022-H1",
+      0.0
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      20.1
+     ],
+     [
+      "2023-H2",
+      7.42
+     ],
+     [
+      "2024-H1",
+      38.84
+     ],
+     [
+      "2024-H2",
+      14.37
+     ],
+     [
+      "2025-H1",
+      7.59
+     ],
+     [
+      "2025-H2",
+      4.99
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -3.81
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 6,
+     "positive_share_pct": 55.0,
+     "median_pct": 4.99,
+     "worst_pct": -27.26,
+     "best_pct": 38.84
+    },
+    "first_day": "2021-07-19"
+   },
+   "ensemble_3_slow_rules": {
+    "full": {
+     "trades": 117,
+     "return_pct": 47.6,
+     "max_drawdown_pct": 48.68,
+     "win_rate_pct": 45.3,
+     "profit_factor": 1.27,
+     "avg_trade": 60.96,
+     "final_equity": 14759.92,
+     "exposure_pct": 70.3,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      2.83
+     ],
+     [
+      "2022-H1",
+      -9.24
+     ],
+     [
+      "2022-H2",
+      -22.96
+     ],
+     [
+      "2023-H1",
+      38.38
+     ],
+     [
+      "2023-H2",
+      15.69
+     ],
+     [
+      "2024-H1",
+      33.49
+     ],
+     [
+      "2024-H2",
+      13.79
+     ],
+     [
+      "2025-H1",
+      -2.26
+     ],
+     [
+      "2025-H2",
+      -13.06
+     ],
+     [
+      "2026-H1",
+      -7.42
+     ],
+     [
+      "2026-H2",
+      7.31
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 6,
+     "positive_share_pct": 55.0,
+     "median_pct": 2.83,
+     "worst_pct": -22.96,
+     "best_pct": 38.38
+    },
+    "first_day": "2021-07-19"
+   },
+   "ma_cross_50_200": {
+    "full": {
+     "trades": 6,
+     "return_pct": 61.04,
+     "max_drawdown_pct": 45.08,
+     "win_rate_pct": 50.0,
+     "profit_factor": 2.44,
+     "avg_trade": 1052.77,
+     "final_equity": 16103.52,
+     "exposure_pct": 52.6,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      -4.22
+     ],
+     [
+      "2022-H1",
+      -7.09
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      30.85
+     ],
+     [
+      "2023-H2",
+      3.48
+     ],
+     [
+      "2024-H1",
+      48.56
+     ],
+     [
+      "2024-H2",
+      29.22
+     ],
+     [
+      "2025-H1",
+      -19.31
+     ],
+     [
+      "2025-H2",
+      -12.29
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -1.63
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 4,
+     "positive_share_pct": 36.0,
+     "median_pct": 0.0,
+     "worst_pct": -19.31,
+     "best_pct": 48.56
+    },
+    "first_day": "2021-07-19"
+   },
+   "donchian_20_10_long_short": {
+    "full": {
+     "trades": 62,
+     "return_pct": -21.66,
+     "max_drawdown_pct": 63.47,
+     "win_rate_pct": 41.9,
+     "profit_factor": 0.98,
+     "avg_trade": -10.39,
+     "final_equity": 7834.18,
+     "exposure_pct": 72.0,
+     "days": 2110
+    },
+    "periods": [
+     [
+      "2021-H1",
+      9.56
+     ],
+     [
+      "2021-H2",
+      -7.39
+     ],
+     [
+      "2022-H1",
+      38.52
+     ],
+     [
+      "2022-H2",
+      -33.35
+     ],
+     [
+      "2023-H1",
+      -0.05
+     ],
+     [
+      "2023-H2",
+      7.25
+     ],
+     [
+      "2024-H1",
+      9.02
+     ],
+     [
+      "2024-H2",
+      -8.14
+     ],
+     [
+      "2025-H1",
+      -3.7
+     ],
+     [
+      "2025-H2",
+      -33.69
+     ],
+     [
+      "2026-H1",
+      21.34
+     ],
+     [
+      "2026-H2",
+      0.55
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 6,
+     "positive_share_pct": 50.0,
+     "median_pct": 0.25,
+     "worst_pct": -33.69,
+     "best_pct": 38.52
+    },
+    "first_day": "2021-01-21"
+   },
+   "donchian_20_10_long_only": {
+    "full": {
+     "trades": 32,
+     "return_pct": 54.95,
+     "max_drawdown_pct": 54.99,
+     "win_rate_pct": 40.6,
+     "profit_factor": 1.31,
+     "avg_trade": 205.4,
+     "final_equity": 15494.6,
+     "exposure_pct": 46.0,
+     "days": 2110
+    },
+    "periods": [
+     [
+      "2021-H1",
+      2.93
+     ],
+     [
+      "2021-H2",
+      14.48
+     ],
+     [
+      "2022-H1",
+      -10.27
+     ],
+     [
+      "2022-H2",
+      -32.15
+     ],
+     [
+      "2023-H1",
+      36.73
+     ],
+     [
+      "2023-H2",
+      16.36
+     ],
+     [
+      "2024-H1",
+      34.49
+     ],
+     [
+      "2024-H2",
+      14.7
+     ],
+     [
+      "2025-H1",
+      15.32
+     ],
+     [
+      "2025-H2",
+      -24.68
+     ],
+     [
+      "2026-H1",
+      -6.74
+     ],
+     [
+      "2026-H2",
+      8.65
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 8,
+     "positive_share_pct": 67.0,
+     "median_pct": 11.57,
+     "worst_pct": -32.15,
+     "best_pct": 36.73
+    },
+    "first_day": "2021-01-21"
+   },
+   "donchian_55_20_long_short": {
+    "full": {
+     "trades": 31,
+     "return_pct": -31.97,
+     "max_drawdown_pct": 50.08,
+     "win_rate_pct": 41.9,
+     "profit_factor": 0.83,
+     "avg_trade": -83.8,
+     "final_equity": 6802.54,
+     "exposure_pct": 64.9,
+     "days": 2075
+    },
+    "periods": [
+     [
+      "2021-H1",
+      -15.68
+     ],
+     [
+      "2021-H2",
+      2.99
+     ],
+     [
+      "2022-H1",
+      27.17
+     ],
+     [
+      "2022-H2",
+      -34.21
+     ],
+     [
+      "2023-H1",
+      -14.23
+     ],
+     [
+      "2023-H2",
+      14.93
+     ],
+     [
+      "2024-H1",
+      -6.6
+     ],
+     [
+      "2024-H2",
+      19.75
+     ],
+     [
+      "2025-H1",
+      -3.9
+     ],
+     [
+      "2025-H2",
+      -2.18
+     ],
+     [
+      "2026-H1",
+      1.91
+     ],
+     [
+      "2026-H2",
+      -11.36
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 5,
+     "positive_share_pct": 42.0,
+     "median_pct": -3.04,
+     "worst_pct": -34.21,
+     "best_pct": 27.17
+    },
+    "first_day": "2021-02-25"
+   },
+   "bollinger_mr_trend_filter": {
+    "full": {
+     "trades": 18,
+     "return_pct": 24.89,
+     "max_drawdown_pct": 23.12,
+     "win_rate_pct": 72.2,
+     "profit_factor": 1.63,
+     "avg_trade": 167.21,
+     "final_equity": 12488.66,
+     "exposure_pct": 7.4,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      -18.38
+     ],
+     [
+      "2022-H1",
+      0.0
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      46.46
+     ],
+     [
+      "2023-H2",
+      -6.44
+     ],
+     [
+      "2024-H1",
+      7.37
+     ],
+     [
+      "2024-H2",
+      -11.03
+     ],
+     [
+      "2025-H1",
+      10.76
+     ],
+     [
+      "2025-H2",
+      6.65
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -1.04
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 4,
+     "positive_share_pct": 36.0,
+     "median_pct": 0.0,
+     "worst_pct": -18.38,
+     "best_pct": 46.46
+    },
+    "first_day": "2021-07-19"
+   },
+   "supertrend_10_3_long_flat": {
+    "full": {
+     "trades": 31,
+     "return_pct": 34.88,
+     "max_drawdown_pct": 52.36,
+     "win_rate_pct": 38.7,
+     "profit_factor": 1.21,
+     "avg_trade": 144.5,
+     "final_equity": 13487.55,
+     "exposure_pct": 50.2,
+     "days": 2121
+    },
+    "periods": [
+     [
+      "2021-H1",
+      -11.72
+     ],
+     [
+      "2021-H2",
+      49.0
+     ],
+     [
+      "2022-H1",
+      -15.44
+     ],
+     [
+      "2022-H2",
+      -32.93
+     ],
+     [
+      "2023-H1",
+      49.65
+     ],
+     [
+      "2023-H2",
+      22.02
+     ],
+     [
+      "2024-H1",
+      24.17
+     ],
+     [
+      "2024-H2",
+      13.87
+     ],
+     [
+      "2025-H1",
+      -21.62
+     ],
+     [
+      "2025-H2",
+      -13.32
+     ],
+     [
+      "2026-H1",
+      -13.99
+     ],
+     [
+      "2026-H2",
+      19.86
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 6,
+     "positive_share_pct": 50.0,
+     "median_pct": 1.07,
+     "worst_pct": -32.93,
+     "best_pct": 49.65
+    },
+    "first_day": "2021-01-10"
+   },
+   "supertrend_10_3_long_short": {
+    "full": {
+     "trades": 63,
+     "return_pct": -62.59,
+     "max_drawdown_pct": 78.86,
+     "win_rate_pct": 33.3,
+     "profit_factor": 0.82,
+     "avg_trade": -82.59,
+     "final_equity": 3740.72,
+     "exposure_pct": 100.0,
+     "days": 2121
+    },
+    "periods": [
+     [
+      "2021-H1",
+      -35.78
+     ],
+     [
+      "2021-H2",
+      62.48
+     ],
+     [
+      "2022-H1",
+      12.73
+     ],
+     [
+      "2022-H2",
+      -41.98
+     ],
+     [
+      "2023-H1",
+      19.3
+     ],
+     [
+      "2023-H2",
+      6.26
+     ],
+     [
+      "2024-H1",
+      1.06
+     ],
+     [
+      "2024-H2",
+      -14.91
+     ],
+     [
+      "2025-H1",
+      -49.06
+     ],
+     [
+      "2025-H2",
+      -14.36
+     ],
+     [
+      "2026-H1",
+      2.66
+     ],
+     [
+      "2026-H2",
+      12.28
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 7,
+     "positive_share_pct": 58.0,
+     "median_pct": 1.86,
+     "worst_pct": -49.06,
+     "best_pct": 62.48
+    },
+    "first_day": "2021-01-10"
+   },
+   "buy_and_hold": {
+    "full": {
+     "trades": 1,
+     "return_pct": 163.55,
+     "max_drawdown_pct": 76.72,
+     "win_rate_pct": 100.0,
+     "profit_factor": Infinity,
+     "avg_trade": 16381.12,
+     "final_equity": 26355.12,
+     "exposure_pct": 100.0,
+     "days": 2130
+    },
+    "periods": [
+     [
+      "2021-H1",
+      19.22
+     ],
+     [
+      "2021-H2",
+      31.95
+     ],
+     [
+      "2022-H1",
+      -56.94
+     ],
+     [
+      "2022-H2",
+      -17.11
+     ],
+     [
+      "2023-H1",
+      84.6
+     ],
+     [
+      "2023-H2",
+      38.86
+     ],
+     [
+      "2024-H1",
+      48.54
+     ],
+     [
+      "2024-H2",
+      49.13
+     ],
+     [
+      "2025-H1",
+      14.51
+     ],
+     [
+      "2025-H2",
+      -18.21
+     ],
+     [
+      "2026-H1",
+      -33.14
+     ],
+     [
+      "2026-H2",
+      32.03
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 8,
+     "positive_share_pct": 67.0,
+     "median_pct": 25.59,
+     "worst_pct": -56.94,
+     "best_pct": 84.6
+    },
+    "first_day": "2021-01-01"
+   }
+  },
+  "ETH": {
+   "sma200_mom (current bot)": {
+    "full": {
+     "trades": 25,
+     "return_pct": 119.25,
+     "max_drawdown_pct": 35.36,
+     "win_rate_pct": 28.0,
+     "profit_factor": 2.69,
+     "avg_trade": 513.47,
+     "final_equity": 21925.15,
+     "exposure_pct": 43.9,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      15.29
+     ],
+     [
+      "2022-H1",
+      -3.97
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      11.91
+     ],
+     [
+      "2023-H2",
+      -3.41
+     ],
+     [
+      "2024-H1",
+      52.29
+     ],
+     [
+      "2024-H2",
+      3.81
+     ],
+     [
+      "2025-H1",
+      -15.92
+     ],
+     [
+      "2025-H2",
+      38.39
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -0.39
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 5,
+     "positive_share_pct": 45.0,
+     "median_pct": 0.0,
+     "worst_pct": -15.92,
+     "best_pct": 52.29
+    },
+    "first_day": "2021-07-19"
+   },
+   "sma200_mom_volscaled": {
+    "full": {
+     "trades": 107,
+     "return_pct": 21.54,
+     "max_drawdown_pct": 34.27,
+     "win_rate_pct": 43.0,
+     "profit_factor": 1.15,
+     "avg_trade": 42.81,
+     "final_equity": 12154.08,
+     "exposure_pct": 43.9,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      7.93
+     ],
+     [
+      "2022-H1",
+      -5.37
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      5.59
+     ],
+     [
+      "2023-H2",
+      -10.41
+     ],
+     [
+      "2024-H1",
+      36.36
+     ],
+     [
+      "2024-H2",
+      -3.15
+     ],
+     [
+      "2025-H1",
+      -9.0
+     ],
+     [
+      "2025-H2",
+      10.51
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -5.29
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 4,
+     "positive_share_pct": 36.0,
+     "median_pct": 0.0,
+     "worst_pct": -10.41,
+     "best_pct": 36.36
+    },
+    "first_day": "2021-07-19"
+   },
+   "ensemble_3_slow_rules": {
+    "full": {
+     "trades": 107,
+     "return_pct": 46.93,
+     "max_drawdown_pct": 44.09,
+     "win_rate_pct": 49.5,
+     "profit_factor": 1.21,
+     "avg_trade": 65.33,
+     "final_equity": 14693.04,
+     "exposure_pct": 65.8,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      32.29
+     ],
+     [
+      "2022-H1",
+      -9.73
+     ],
+     [
+      "2022-H2",
+      -8.85
+     ],
+     [
+      "2023-H1",
+      12.58
+     ],
+     [
+      "2023-H2",
+      -0.77
+     ],
+     [
+      "2024-H1",
+      23.71
+     ],
+     [
+      "2024-H2",
+      -4.12
+     ],
+     [
+      "2025-H1",
+      -1.12
+     ],
+     [
+      "2025-H2",
+      11.09
+     ],
+     [
+      "2026-H1",
+      -14.07
+     ],
+     [
+      "2026-H2",
+      7.91
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 5,
+     "positive_share_pct": 45.0,
+     "median_pct": -0.77,
+     "worst_pct": -14.07,
+     "best_pct": 32.29
+    },
+    "first_day": "2021-07-19"
+   },
+   "ma_cross_50_200": {
+    "full": {
+     "trades": 7,
+     "return_pct": 13.74,
+     "max_drawdown_pct": 61.74,
+     "win_rate_pct": 57.1,
+     "profit_factor": 1.15,
+     "avg_trade": 229.24,
+     "final_equity": 11373.73,
+     "exposure_pct": 49.2,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      73.81
+     ],
+     [
+      "2022-H1",
+      -31.02
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      24.88
+     ],
+     [
+      "2023-H2",
+      -1.07
+     ],
+     [
+      "2024-H1",
+      50.78
+     ],
+     [
+      "2024-H2",
+      -31.61
+     ],
+     [
+      "2025-H1",
+      -33.84
+     ],
+     [
+      "2025-H2",
+      23.79
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -9.09
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 4,
+     "positive_share_pct": 36.0,
+     "median_pct": 0.0,
+     "worst_pct": -33.84,
+     "best_pct": 73.81
+    },
+    "first_day": "2021-07-19"
+   },
+   "donchian_20_10_long_short": {
+    "full": {
+     "trades": 61,
+     "return_pct": -34.25,
+     "max_drawdown_pct": 82.29,
+     "win_rate_pct": 39.3,
+     "profit_factor": 0.97,
+     "avg_trade": -26.28,
+     "final_equity": 6574.66,
+     "exposure_pct": 72.2,
+     "days": 2110
+    },
+    "periods": [
+     [
+      "2021-H1",
+      95.58
+     ],
+     [
+      "2021-H2",
+      -21.76
+     ],
+     [
+      "2022-H1",
+      59.22
+     ],
+     [
+      "2022-H2",
+      -50.36
+     ],
+     [
+      "2023-H1",
+      -6.15
+     ],
+     [
+      "2023-H2",
+      -16.86
+     ],
+     [
+      "2024-H1",
+      -22.69
+     ],
+     [
+      "2024-H2",
+      13.79
+     ],
+     [
+      "2025-H1",
+      -8.46
+     ],
+     [
+      "2025-H2",
+      -11.25
+     ],
+     [
+      "2026-H1",
+      3.52
+     ],
+     [
+      "2026-H2",
+      -5.84
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 4,
+     "positive_share_pct": 33.0,
+     "median_pct": -7.31,
+     "worst_pct": -50.36,
+     "best_pct": 95.58
+    },
+    "first_day": "2021-01-21"
+   },
+   "donchian_20_10_long_only": {
+    "full": {
+     "trades": 33,
+     "return_pct": 22.58,
+     "max_drawdown_pct": 64.61,
+     "win_rate_pct": 45.5,
+     "profit_factor": 1.1,
+     "avg_trade": 119.64,
+     "final_equity": 12258.31,
+     "exposure_pct": 38.0,
+     "days": 2110
+    },
+    "periods": [
+     [
+      "2021-H1",
+      83.76
+     ],
+     [
+      "2021-H2",
+      33.0
+     ],
+     [
+      "2022-H1",
+      -4.72
+     ],
+     [
+      "2022-H2",
+      -22.11
+     ],
+     [
+      "2023-H1",
+      15.31
+     ],
+     [
+      "2023-H2",
+      7.32
+     ],
+     [
+      "2024-H1",
+      -3.34
+     ],
+     [
+      "2024-H2",
+      -3.29
+     ],
+     [
+      "2025-H1",
+      -7.55
+     ],
+     [
+      "2025-H2",
+      -9.81
+     ],
+     [
+      "2026-H1",
+      -26.06
+     ],
+     [
+      "2026-H2",
+      -5.24
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 4,
+     "positive_share_pct": 33.0,
+     "median_pct": -4.03,
+     "worst_pct": -26.06,
+     "best_pct": 83.76
+    },
+    "first_day": "2021-01-21"
+   },
+   "donchian_55_20_long_short": {
+    "full": {
+     "trades": 27,
+     "return_pct": 90.31,
+     "max_drawdown_pct": 71.31,
+     "win_rate_pct": 44.4,
+     "profit_factor": 1.62,
+     "avg_trade": 366.95,
+     "final_equity": 19030.87,
+     "exposure_pct": 63.1,
+     "days": 2075
+    },
+    "periods": [
+     [
+      "2021-H1",
+      13.75
+     ],
+     [
+      "2021-H2",
+      3.88
+     ],
+     [
+      "2022-H1",
+      35.0
+     ],
+     [
+      "2022-H2",
+      -46.91
+     ],
+     [
+      "2023-H1",
+      -12.84
+     ],
+     [
+      "2023-H2",
+      -2.1
+     ],
+     [
+      "2024-H1",
+      26.8
+     ],
+     [
+      "2024-H2",
+      20.19
+     ],
+     [
+      "2025-H1",
+      26.88
+     ],
+     [
+      "2025-H2",
+      39.57
+     ],
+     [
+      "2026-H1",
+      16.32
+     ],
+     [
+      "2026-H2",
+      -16.12
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 8,
+     "positive_share_pct": 67.0,
+     "median_pct": 15.04,
+     "worst_pct": -46.91,
+     "best_pct": 39.57
+    },
+    "first_day": "2021-02-25"
+   },
+   "bollinger_mr_trend_filter": {
+    "full": {
+     "trades": 18,
+     "return_pct": 45.24,
+     "max_drawdown_pct": 24.22,
+     "win_rate_pct": 66.7,
+     "profit_factor": 1.56,
+     "avg_trade": 289.58,
+     "final_equity": 14523.62,
+     "exposure_pct": 8.9,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      32.08
+     ],
+     [
+      "2022-H1",
+      -13.25
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      33.54
+     ],
+     [
+      "2023-H2",
+      -7.49
+     ],
+     [
+      "2024-H1",
+      21.3
+     ],
+     [
+      "2024-H2",
+      -13.56
+     ],
+     [
+      "2025-H1",
+      15.11
+     ],
+     [
+      "2025-H2",
+      -2.44
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -12.86
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 4,
+     "positive_share_pct": 36.0,
+     "median_pct": 0.0,
+     "worst_pct": -13.56,
+     "best_pct": 33.54
+    },
+    "first_day": "2021-07-19"
+   },
+   "supertrend_10_3_long_flat": {
+    "full": {
+     "trades": 25,
+     "return_pct": 248.95,
+     "max_drawdown_pct": 46.2,
+     "win_rate_pct": 44.0,
+     "profit_factor": 1.84,
+     "avg_trade": 1046.91,
+     "final_equity": 34895.39,
+     "exposure_pct": 47.7,
+     "days": 2121
+    },
+    "periods": [
+     [
+      "2021-H1",
+      19.24
+     ],
+     [
+      "2021-H2",
+      53.39
+     ],
+     [
+      "2022-H1",
+      -20.61
+     ],
+     [
+      "2022-H2",
+      -5.63
+     ],
+     [
+      "2023-H1",
+      26.5
+     ],
+     [
+      "2023-H2",
+      1.36
+     ],
+     [
+      "2024-H1",
+      30.18
+     ],
+     [
+      "2024-H2",
+      -8.48
+     ],
+     [
+      "2025-H1",
+      25.49
+     ],
+     [
+      "2025-H2",
+      13.79
+     ],
+     [
+      "2026-H1",
+      -14.72
+     ],
+     [
+      "2026-H2",
+      36.91
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 8,
+     "positive_share_pct": 67.0,
+     "median_pct": 16.52,
+     "worst_pct": -20.61,
+     "best_pct": 53.39
+    },
+    "first_day": "2021-01-10"
+   },
+   "supertrend_10_3_long_short": {
+    "full": {
+     "trades": 51,
+     "return_pct": 94.88,
+     "max_drawdown_pct": 58.29,
+     "win_rate_pct": 43.1,
+     "profit_factor": 1.29,
+     "avg_trade": 212.19,
+     "final_equity": 19487.63,
+     "exposure_pct": 100.0,
+     "days": 2121
+    },
+    "periods": [
+     [
+      "2021-H1",
+      -34.19
+     ],
+     [
+      "2021-H2",
+      38.79
+     ],
+     [
+      "2022-H1",
+      18.56
+     ],
+     [
+      "2022-H2",
+      -5.58
+     ],
+     [
+      "2023-H1",
+      -4.71
+     ],
+     [
+      "2023-H2",
+      -14.32
+     ],
+     [
+      "2024-H1",
+      9.41
+     ],
+     [
+      "2024-H2",
+      -18.86
+     ],
+     [
+      "2025-H1",
+      64.57
+     ],
+     [
+      "2025-H2",
+      1.81
+     ],
+     [
+      "2026-H1",
+      15.83
+     ],
+     [
+      "2026-H2",
+      35.52
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 7,
+     "positive_share_pct": 58.0,
+     "median_pct": 5.61,
+     "worst_pct": -34.19,
+     "best_pct": 64.57
+    },
+    "first_day": "2021-01-10"
+   },
+   "buy_and_hold": {
+    "full": {
+     "trades": 1,
+     "return_pct": 208.39,
+     "max_drawdown_pct": 79.33,
+     "win_rate_pct": 100.0,
+     "profit_factor": Infinity,
+     "avg_trade": 20865.2,
+     "final_equity": 30839.2,
+     "exposure_pct": 100.0,
+     "days": 2130
+    },
+    "periods": [
+     [
+      "2021-H1",
+      211.94
+     ],
+     [
+      "2021-H2",
+      61.6
+     ],
+     [
+      "2022-H1",
+      -70.9
+     ],
+     [
+      "2022-H2",
+      11.7
+     ],
+     [
+      "2023-H1",
+      61.77
+     ],
+     [
+      "2023-H2",
+      18.02
+     ],
+     [
+      "2024-H1",
+      50.72
+     ],
+     [
+      "2024-H2",
+      -2.92
+     ],
+     [
+      "2025-H1",
+      -25.55
+     ],
+     [
+      "2025-H2",
+      19.58
+     ],
+     [
+      "2026-H1",
+      -47.13
+     ],
+     [
+      "2026-H2",
+      43.17
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 8,
+     "positive_share_pct": 67.0,
+     "median_pct": 18.8,
+     "worst_pct": -70.9,
+     "best_pct": 211.94
+    },
+    "first_day": "2021-01-01"
+   }
+  },
+  "SOL": {
+   "sma200_mom (current bot)": {
+    "full": {
+     "trades": 32,
+     "return_pct": 428.47,
+     "max_drawdown_pct": 74.2,
+     "win_rate_pct": 21.9,
+     "profit_factor": 1.97,
+     "avg_trade": 1422.91,
+     "final_equity": 52847.2,
+     "exposure_pct": 38.9,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      173.58
+     ],
+     [
+      "2022-H1",
+      -15.43
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      -26.11
+     ],
+     [
+      "2023-H2",
+      169.94
+     ],
+     [
+      "2024-H1",
+      46.44
+     ],
+     [
+      "2024-H2",
+      -13.91
+     ],
+     [
+      "2025-H1",
+      3.34
+     ],
+     [
+      "2025-H2",
+      -18.95
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      8.46
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 5,
+     "positive_share_pct": 45.0,
+     "median_pct": 0.0,
+     "worst_pct": -26.11,
+     "best_pct": 173.58
+    },
+    "first_day": "2021-07-19"
+   },
+   "sma200_mom_volscaled": {
+    "full": {
+     "trades": 103,
+     "return_pct": 62.7,
+     "max_drawdown_pct": 54.9,
+     "win_rate_pct": 40.8,
+     "profit_factor": 1.23,
+     "avg_trade": 83.97,
+     "final_equity": 16270.49,
+     "exposure_pct": 38.9,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      48.78
+     ],
+     [
+      "2022-H1",
+      -7.82
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      -20.3
+     ],
+     [
+      "2023-H2",
+      58.01
+     ],
+     [
+      "2024-H1",
+      11.98
+     ],
+     [
+      "2024-H2",
+      -9.39
+     ],
+     [
+      "2025-H1",
+      10.65
+     ],
+     [
+      "2025-H2",
+      -16.54
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      0.53
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 5,
+     "positive_share_pct": 45.0,
+     "median_pct": 0.0,
+     "worst_pct": -20.3,
+     "best_pct": 58.01
+    },
+    "first_day": "2021-07-19"
+   },
+   "ensemble_3_slow_rules": {
+    "full": {
+     "trades": 110,
+     "return_pct": 780.01,
+     "max_drawdown_pct": 65.64,
+     "win_rate_pct": 45.5,
+     "profit_factor": 1.54,
+     "avg_trade": 798.02,
+     "final_equity": 88001.43,
+     "exposure_pct": 63.5,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      291.97
+     ],
+     [
+      "2022-H1",
+      -13.44
+     ],
+     [
+      "2022-H2",
+      -29.82
+     ],
+     [
+      "2023-H1",
+      -16.29
+     ],
+     [
+      "2023-H2",
+      305.26
+     ],
+     [
+      "2024-H1",
+      15.04
+     ],
+     [
+      "2024-H2",
+      5.6
+     ],
+     [
+      "2025-H1",
+      -5.67
+     ],
+     [
+      "2025-H2",
+      -2.66
+     ],
+     [
+      "2026-H1",
+      -16.24
+     ],
+     [
+      "2026-H2",
+      16.61
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 5,
+     "positive_share_pct": 45.0,
+     "median_pct": -2.66,
+     "worst_pct": -29.82,
+     "best_pct": 305.26
+    },
+    "first_day": "2021-07-19"
+   },
+   "ma_cross_50_200": {
+    "full": {
+     "trades": 7,
+     "return_pct": 426.02,
+     "max_drawdown_pct": 78.63,
+     "win_rate_pct": 28.6,
+     "profit_factor": 1.59,
+     "avg_trade": 6213.09,
+     "final_equity": 52602.36,
+     "exposure_pct": 48.5,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      592.9
+     ],
+     [
+      "2022-H1",
+      -33.93
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      -36.89
+     ],
+     [
+      "2023-H2",
+      197.15
+     ],
+     [
+      "2024-H1",
+      44.16
+     ],
+     [
+      "2024-H2",
+      -10.47
+     ],
+     [
+      "2025-H1",
+      -35.09
+     ],
+     [
+      "2025-H2",
+      -22.7
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      -5.39
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 3,
+     "positive_share_pct": 27.0,
+     "median_pct": -5.39,
+     "worst_pct": -36.89,
+     "best_pct": 592.9
+    },
+    "first_day": "2021-07-19"
+   },
+   "donchian_20_10_long_short": {
+    "full": {
+     "trades": 62,
+     "return_pct": 896.78,
+     "max_drawdown_pct": 79.15,
+     "win_rate_pct": 37.1,
+     "profit_factor": 1.23,
+     "avg_trade": 1695.95,
+     "final_equity": 99678.06,
+     "exposure_pct": 72.4,
+     "days": 2110
+    },
+    "periods": [
+     [
+      "2021-H1",
+      237.17
+     ],
+     [
+      "2021-H2",
+      135.88
+     ],
+     [
+      "2022-H1",
+      49.89
+     ],
+     [
+      "2022-H2",
+      -10.95
+     ],
+     [
+      "2023-H1",
+      -62.78
+     ],
+     [
+      "2023-H2",
+      424.32
+     ],
+     [
+      "2024-H1",
+      -17.84
+     ],
+     [
+      "2024-H2",
+      -16.02
+     ],
+     [
+      "2025-H1",
+      -34.87
+     ],
+     [
+      "2025-H2",
+      27.87
+     ],
+     [
+      "2026-H1",
+      -19.72
+     ],
+     [
+      "2026-H2",
+      4.31
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 6,
+     "positive_share_pct": 50.0,
+     "median_pct": -3.32,
+     "worst_pct": -62.78,
+     "best_pct": 424.32
+    },
+    "first_day": "2021-01-21"
+   },
+   "donchian_20_10_long_only": {
+    "full": {
+     "trades": 31,
+     "return_pct": 3769.53,
+     "max_drawdown_pct": 73.43,
+     "win_rate_pct": 41.9,
+     "profit_factor": 1.88,
+     "avg_trade": 12838.54,
+     "final_equity": 386952.77,
+     "exposure_pct": 39.1,
+     "days": 2110
+    },
+    "periods": [
+     [
+      "2021-H1",
+      490.16
+     ],
+     [
+      "2021-H2",
+      267.21
+     ],
+     [
+      "2022-H1",
+      -3.13
+     ],
+     [
+      "2022-H2",
+      -45.4
+     ],
+     [
+      "2023-H1",
+      -28.14
+     ],
+     [
+      "2023-H2",
+      398.66
+     ],
+     [
+      "2024-H1",
+      3.81
+     ],
+     [
+      "2024-H2",
+      7.23
+     ],
+     [
+      "2025-H1",
+      -10.15
+     ],
+     [
+      "2025-H2",
+      7.19
+     ],
+     [
+      "2026-H1",
+      -21.28
+     ],
+     [
+      "2026-H2",
+      11.65
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 7,
+     "positive_share_pct": 58.0,
+     "median_pct": 5.5,
+     "worst_pct": -45.4,
+     "best_pct": 490.16
+    },
+    "first_day": "2021-01-21"
+   },
+   "donchian_55_20_long_short": {
+    "full": {
+     "trades": 27,
+     "return_pct": 1107.56,
+     "max_drawdown_pct": 73.73,
+     "win_rate_pct": 48.1,
+     "profit_factor": 1.39,
+     "avg_trade": 4402.75,
+     "final_equity": 120755.63,
+     "exposure_pct": 56.4,
+     "days": 2075
+    },
+    "periods": [
+     [
+      "2021-H1",
+      55.06
+     ],
+     [
+      "2021-H2",
+      271.92
+     ],
+     [
+      "2022-H1",
+      33.94
+     ],
+     [
+      "2022-H2",
+      18.37
+     ],
+     [
+      "2023-H1",
+      -6.25
+     ],
+     [
+      "2023-H2",
+      213.37
+     ],
+     [
+      "2024-H1",
+      5.28
+     ],
+     [
+      "2024-H2",
+      -14.14
+     ],
+     [
+      "2025-H1",
+      -45.4
+     ],
+     [
+      "2025-H2",
+      12.41
+     ],
+     [
+      "2026-H1",
+      -22.88
+     ],
+     [
+      "2026-H2",
+      5.07
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 8,
+     "positive_share_pct": 67.0,
+     "median_pct": 8.85,
+     "worst_pct": -45.4,
+     "best_pct": 271.92
+    },
+    "first_day": "2021-02-25"
+   },
+   "bollinger_mr_trend_filter": {
+    "full": {
+     "trades": 15,
+     "return_pct": 37.9,
+     "max_drawdown_pct": 41.4,
+     "win_rate_pct": 46.7,
+     "profit_factor": 1.44,
+     "avg_trade": 287.81,
+     "final_equity": 13789.63,
+     "exposure_pct": 9.4,
+     "days": 1931
+    },
+    "periods": [
+     [
+      "2021-H2",
+      70.33
+     ],
+     [
+      "2022-H1",
+      -12.95
+     ],
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      -7.34
+     ],
+     [
+      "2023-H2",
+      -2.04
+     ],
+     [
+      "2024-H1",
+      -10.52
+     ],
+     [
+      "2024-H2",
+      -12.87
+     ],
+     [
+      "2025-H1",
+      2.27
+     ],
+     [
+      "2025-H2",
+      28.03
+     ],
+     [
+      "2026-H1",
+      0.0
+     ],
+     [
+      "2026-H2",
+      0.35
+     ]
+    ],
+    "stability": {
+     "periods": 11,
+     "positive": 4,
+     "positive_share_pct": 36.0,
+     "median_pct": 0.0,
+     "worst_pct": -12.95,
+     "best_pct": 70.33
+    },
+    "first_day": "2021-07-19"
+   },
+   "supertrend_10_3_long_flat": {
+    "full": {
+     "trades": 23,
+     "return_pct": 14069.61,
+     "max_drawdown_pct": 64.62,
+     "win_rate_pct": 43.5,
+     "profit_factor": 2.66,
+     "avg_trade": 63009.68,
+     "final_equity": 1416961.45,
+     "exposure_pct": 51.9,
+     "days": 2121
+    },
+    "periods": [
+     [
+      "2021-H1",
+      493.69
+     ],
+     [
+      "2021-H2",
+      501.47
+     ],
+     [
+      "2022-H1",
+      -22.22
+     ],
+     [
+      "2022-H2",
+      -37.84
+     ],
+     [
+      "2023-H1",
+      9.25
+     ],
+     [
+      "2023-H2",
+      427.15
+     ],
+     [
+      "2024-H1",
+      2.71
+     ],
+     [
+      "2024-H2",
+      35.77
+     ],
+     [
+      "2025-H1",
+      -8.81
+     ],
+     [
+      "2025-H2",
+      9.01
+     ],
+     [
+      "2026-H1",
+      -24.35
+     ],
+     [
+      "2026-H2",
+      35.91
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 8,
+     "positive_share_pct": 67.0,
+     "median_pct": 9.13,
+     "worst_pct": -37.84,
+     "best_pct": 501.47
+    },
+    "first_day": "2021-01-10"
+   },
+   "supertrend_10_3_long_short": {
+    "full": {
+     "trades": 47,
+     "return_pct": 12265.23,
+     "max_drawdown_pct": 64.09,
+     "win_rate_pct": 42.6,
+     "profit_factor": 1.84,
+     "avg_trade": 27393.8,
+     "final_equity": 1236523.06,
+     "exposure_pct": 100.0,
+     "days": 2121
+    },
+    "periods": [
+     [
+      "2021-H1",
+      140.88
+     ],
+     [
+      "2021-H2",
+      655.06
+     ],
+     [
+      "2022-H1",
+      60.12
+     ],
+     [
+      "2022-H2",
+      -15.74
+     ],
+     [
+      "2023-H1",
+      -25.85
+     ],
+     [
+      "2023-H2",
+      412.89
+     ],
+     [
+      "2024-H1",
+      -33.42
+     ],
+     [
+      "2024-H2",
+      41.52
+     ],
+     [
+      "2025-H1",
+      -6.81
+     ],
+     [
+      "2025-H2",
+      16.28
+     ],
+     [
+      "2026-H1",
+      -8.86
+     ],
+     [
+      "2026-H2",
+      42.38
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 7,
+     "positive_share_pct": 58.0,
+     "median_pct": 28.9,
+     "worst_pct": -33.42,
+     "best_pct": 655.06
+    },
+    "first_day": "2021-01-10"
+   },
+   "buy_and_hold": {
+    "full": {
+     "trades": 1,
+     "return_pct": 5072.73,
+     "max_drawdown_pct": 96.27,
+     "win_rate_pct": 100.0,
+     "profit_factor": Infinity,
+     "avg_trade": 507298.71,
+     "final_equity": 517272.71,
+     "exposure_pct": 100.0,
+     "days": 2130
+    },
+    "periods": [
+     [
+      "2021-H1",
+      1827.43
+     ],
+     [
+      "2021-H2",
+      378.76
+     ],
+     [
+      "2022-H1",
+      -80.14
+     ],
+     [
+      "2022-H2",
+      -70.48
+     ],
+     [
+      "2023-H1",
+      89.21
+     ],
+     [
+      "2023-H2",
+      439.45
+     ],
+     [
+      "2024-H1",
+      44.13
+     ],
+     [
+      "2024-H2",
+      29.13
+     ],
+     [
+      "2025-H1",
+      -18.22
+     ],
+     [
+      "2025-H2",
+      -19.48
+     ],
+     [
+      "2026-H1",
+      -40.9
+     ],
+     [
+      "2026-H2",
+      29.35
+     ]
+    ],
+    "stability": {
+     "periods": 12,
+     "positive": 7,
+     "positive_share_pct": 58.0,
+     "median_pct": 29.24,
+     "worst_pct": -80.14,
+     "best_pct": 1827.43
+    },
+    "first_day": "2021-01-01"
+   }
+  },
+  "XAUUSD": {
+   "sma200_mom (current bot)": {
+    "full": {
+     "trades": 8,
+     "return_pct": 132.41,
+     "max_drawdown_pct": 20.1,
+     "win_rate_pct": 37.5,
+     "profit_factor": 21.48,
+     "avg_trade": 1657.47,
+     "final_equity": 23240.72,
+     "exposure_pct": 78.3,
+     "days": 1048
+    },
+    "periods": [
+     [
+      "2022-H2",
+      -2.51
+     ],
+     [
+      "2023-H1",
+      5.27
+     ],
+     [
+      "2023-H2",
+      6.23
+     ],
+     [
+      "2024-H1",
+      12.78
+     ],
+     [
+      "2024-H2",
+      12.81
+     ],
+     [
+      "2025-H1",
+      26.22
+     ],
+     [
+      "2025-H2",
+      27.73
+     ],
+     [
+      "2026-H1",
+      3.93
+     ],
+     [
+      "2026-H2",
+      0.0
+     ]
+    ],
+    "stability": {
+     "periods": 9,
+     "positive": 7,
+     "positive_share_pct": 78.0,
+     "median_pct": 6.23,
+     "worst_pct": -2.51,
+     "best_pct": 27.73
+    },
+    "first_day": "2022-10-10"
+   },
+   "sma200_mom_volscaled": {
+    "full": {
+     "trades": 77,
+     "return_pct": 105.34,
+     "max_drawdown_pct": 6.59,
+     "win_rate_pct": 57.1,
+     "profit_factor": 3.05,
+     "avg_trade": 138.65,
+     "final_equity": 20534.42,
+     "exposure_pct": 78.3,
+     "days": 1048
+    },
+    "periods": [
+     [
+      "2022-H2",
+      -2.04
+     ],
+     [
+      "2023-H1",
+      3.37
+     ],
+     [
+      "2023-H2",
+      5.49
+     ],
+     [
+      "2024-H1",
+      9.83
+     ],
+     [
+      "2024-H2",
+      9.37
+     ],
+     [
+      "2025-H1",
+      19.28
+     ],
+     [
+      "2025-H2",
+      26.15
+     ],
+     [
+      "2026-H1",
+      6.36
+     ],
+     [
+      "2026-H2",
+      0.0
+     ]
+    ],
+    "stability": {
+     "periods": 9,
+     "positive": 7,
+     "positive_share_pct": 78.0,
+     "median_pct": 6.36,
+     "worst_pct": -2.04,
+     "best_pct": 26.15
+    },
+    "first_day": "2022-10-10"
+   },
+   "ensemble_3_slow_rules": {
+    "full": {
+     "trades": 59,
+     "return_pct": 83.99,
+     "max_drawdown_pct": 15.7,
+     "win_rate_pct": 61.0,
+     "profit_factor": 2.96,
+     "avg_trade": 144.04,
+     "final_equity": 18398.99,
+     "exposure_pct": 88.4,
+     "days": 1048
+    },
+    "periods": [
+     [
+      "2022-H2",
+      2.37
+     ],
+     [
+      "2023-H1",
+      4.87
+     ],
+     [
+      "2023-H2",
+      -0.41
+     ],
+     [
+      "2024-H1",
+      11.5
+     ],
+     [
+      "2024-H2",
+      4.44
+     ],
+     [
+      "2025-H1",
+      13.45
+     ],
+     [
+      "2025-H2",
+      21.06
+     ],
+     [
+      "2026-H1",
+      8.53
+     ],
+     [
+      "2026-H2",
+      -0.85
+     ]
+    ],
+    "stability": {
+     "periods": 9,
+     "positive": 7,
+     "positive_share_pct": 78.0,
+     "median_pct": 4.87,
+     "worst_pct": -0.85,
+     "best_pct": 21.06
+    },
+    "first_day": "2022-10-10"
+   },
+   "ma_cross_50_200": {
+    "full": {
+     "trades": 2,
+     "return_pct": 89.6,
+     "max_drawdown_pct": 27.22,
+     "win_rate_pct": 50.0,
+     "profit_factor": 82.7,
+     "avg_trade": 4482.2,
+     "final_equity": 18960.44,
+     "exposure_pct": 80.5,
+     "days": 1048
+    },
+    "periods": [
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      1.12
+     ],
+     [
+      "2023-H2",
+      -4.79
+     ],
+     [
+      "2024-H1",
+      12.78
+     ],
+     [
+      "2024-H2",
+      12.81
+     ],
+     [
+      "2025-H1",
+      26.22
+     ],
+     [
+      "2025-H2",
+      30.39
+     ],
+     [
+      "2026-H1",
+      -5.95
+     ],
+     [
+      "2026-H2",
+      0.0
+     ]
+    ],
+    "stability": {
+     "periods": 9,
+     "positive": 5,
+     "positive_share_pct": 56.0,
+     "median_pct": 1.12,
+     "worst_pct": -5.95,
+     "best_pct": 30.39
+    },
+    "first_day": "2022-10-10"
+   },
+   "donchian_20_10_long_short": {
+    "full": {
+     "trades": 34,
+     "return_pct": 37.1,
+     "max_drawdown_pct": 19.56,
+     "win_rate_pct": 47.1,
+     "profit_factor": 1.79,
+     "avg_trade": 111.34,
+     "final_equity": 13710.38,
+     "exposure_pct": 70.7,
+     "days": 1227
+    },
+    "periods": [
+     [
+      "2022-H1",
+      3.04
+     ],
+     [
+      "2022-H2",
+      5.67
+     ],
+     [
+      "2023-H1",
+      7.12
+     ],
+     [
+      "2023-H2",
+      -9.07
+     ],
+     [
+      "2024-H1",
+      6.99
+     ],
+     [
+      "2024-H2",
+      -5.39
+     ],
+     [
+      "2025-H1",
+      -5.99
+     ],
+     [
+      "2025-H2",
+      14.28
+     ],
+     [
+      "2026-H1",
+      23.1
+     ],
+     [
+      "2026-H2",
+      -3.43
+     ]
+    ],
+    "stability": {
+     "periods": 10,
+     "positive": 6,
+     "positive_share_pct": 60.0,
+     "median_pct": 4.36,
+     "worst_pct": -9.07,
+     "best_pct": 23.1
+    },
+    "first_day": "2022-01-31"
+   },
+   "donchian_20_10_long_only": {
+    "full": {
+     "trades": 19,
+     "return_pct": 53.87,
+     "max_drawdown_pct": 15.41,
+     "win_rate_pct": 47.4,
+     "profit_factor": 3.11,
+     "avg_trade": 285.95,
+     "final_equity": 15387.46,
+     "exposure_pct": 45.8,
+     "days": 1227
+    },
+    "periods": [
+     [
+      "2022-H1",
+      2.1
+     ],
+     [
+      "2022-H2",
+      4.42
+     ],
+     [
+      "2023-H1",
+      6.02
+     ],
+     [
+      "2023-H2",
+      -3.78
+     ],
+     [
+      "2024-H1",
+      10.27
+     ],
+     [
+      "2024-H2",
+      2.37
+     ],
+     [
+      "2025-H1",
+      1.58
+     ],
+     [
+      "2025-H2",
+      14.28
+     ],
+     [
+      "2026-H1",
+      11.97
+     ],
+     [
+      "2026-H2",
+      -3.57
+     ]
+    ],
+    "stability": {
+     "periods": 10,
+     "positive": 8,
+     "positive_share_pct": 80.0,
+     "median_pct": 3.4,
+     "worst_pct": -3.78,
+     "best_pct": 14.28
+    },
+    "first_day": "2022-01-31"
+   },
+   "donchian_55_20_long_short": {
+    "full": {
+     "trades": 14,
+     "return_pct": 55.83,
+     "max_drawdown_pct": 26.96,
+     "win_rate_pct": 57.1,
+     "profit_factor": 2.42,
+     "avg_trade": 401.16,
+     "final_equity": 15583.43,
+     "exposure_pct": 62.7,
+     "days": 1192
+    },
+    "periods": [
+     [
+      "2022-H1",
+      1.45
+     ],
+     [
+      "2022-H2",
+      0.99
+     ],
+     [
+      "2023-H1",
+      -0.59
+     ],
+     [
+      "2023-H2",
+      -2.86
+     ],
+     [
+      "2024-H1",
+      5.83
+     ],
+     [
+      "2024-H2",
+      6.27
+     ],
+     [
+      "2025-H1",
+      15.59
+     ],
+     [
+      "2025-H2",
+      24.12
+     ],
+     [
+      "2026-H1",
+      13.1
+     ],
+     [
+      "2026-H2",
+      -13.7
+     ]
+    ],
+    "stability": {
+     "periods": 10,
+     "positive": 7,
+     "positive_share_pct": 70.0,
+     "median_pct": 3.64,
+     "worst_pct": -13.7,
+     "best_pct": 24.12
+    },
+    "first_day": "2022-03-21"
+   },
+   "bollinger_mr_trend_filter": {
+    "full": {
+     "trades": 12,
+     "return_pct": 14.0,
+     "max_drawdown_pct": 8.95,
+     "win_rate_pct": 66.7,
+     "profit_factor": 3.4,
+     "avg_trade": 118.83,
+     "final_equity": 11400.46,
+     "exposure_pct": 11.2,
+     "days": 1048
+    },
+    "periods": [
+     [
+      "2022-H2",
+      0.0
+     ],
+     [
+      "2023-H1",
+      -0.5
+     ],
+     [
+      "2023-H2",
+      -0.6
+     ],
+     [
+      "2024-H1",
+      2.92
+     ],
+     [
+      "2024-H2",
+      5.05
+     ],
+     [
+      "2025-H1",
+      6.1
+     ],
+     [
+      "2025-H2",
+      1.65
+     ],
+     [
+      "2026-H1",
+      -1.14
+     ],
+     [
+      "2026-H2",
+      0.0
+     ]
+    ],
+    "stability": {
+     "periods": 9,
+     "positive": 4,
+     "positive_share_pct": 44.0,
+     "median_pct": 0.0,
+     "worst_pct": -1.14,
+     "best_pct": 6.1
+    },
+    "first_day": "2022-10-10"
+   },
+   "supertrend_10_3_long_flat": {
+    "full": {
+     "trades": 16,
+     "return_pct": 70.38,
+     "max_drawdown_pct": 15.15,
+     "win_rate_pct": 62.5,
+     "profit_factor": 4.16,
+     "avg_trade": 442.11,
+     "final_equity": 17037.97,
+     "exposure_pct": 54.9,
+     "days": 1238
+    },
+    "periods": [
+     [
+      "2022-H1",
+      2.1
+     ],
+     [
+      "2022-H2",
+      -2.41
+     ],
+     [
+      "2023-H1",
+      3.59
+     ],
+     [
+      "2023-H2",
+      -2.89
+     ],
+     [
+      "2024-H1",
+      11.59
+     ],
+     [
+      "2024-H2",
+      -1.17
+     ],
+     [
+      "2025-H1",
+      14.01
+     ],
+     [
+      "2025-H2",
+      21.87
+     ],
+     [
+      "2026-H1",
+      9.78
+     ],
+     [
+      "2026-H2",
+      1.04
+     ]
+    ],
+    "stability": {
+     "periods": 10,
+     "positive": 7,
+     "positive_share_pct": 70.0,
+     "median_pct": 2.84,
+     "worst_pct": -2.89,
+     "best_pct": 21.87
+    },
+    "first_day": "2022-01-14"
+   },
+   "supertrend_10_3_long_short": {
+    "full": {
+     "trades": 33,
+     "return_pct": 29.33,
+     "max_drawdown_pct": 27.7,
+     "win_rate_pct": 39.4,
+     "profit_factor": 1.43,
+     "avg_trade": 90.8,
+     "final_equity": 12933.21,
+     "exposure_pct": 99.9,
+     "days": 1238
+    },
+    "periods": [
+     [
+      "2022-H1",
+      4.48
+     ],
+     [
+      "2022-H2",
+      -6.1
+     ],
+     [
+      "2023-H1",
+      1.85
+     ],
+     [
+      "2023-H2",
+      -12.46
+     ],
+     [
+      "2024-H1",
+      10.3
+     ],
+     [
+      "2024-H2",
+      -13.92
+     ],
+     [
+      "2025-H1",
+      2.25
+     ],
+     [
+      "2025-H2",
+      13.35
+     ],
+     [
+      "2026-H1",
+      26.8
+     ],
+     [
+      "2026-H2",
+      5.94
+     ]
+    ],
+    "stability": {
+     "periods": 10,
+     "positive": 7,
+     "positive_share_pct": 70.0,
+     "median_pct": 3.37,
+     "worst_pct": -13.92,
+     "best_pct": 26.8
+    },
+    "first_day": "2022-01-14"
+   },
+   "buy_and_hold": {
+    "full": {
+     "trades": 1,
+     "return_pct": 114.71,
+     "max_drawdown_pct": 29.73,
+     "win_rate_pct": 100.0,
+     "profit_factor": Infinity,
+     "avg_trade": 11473.16,
+     "final_equity": 21471.16,
+     "exposure_pct": 99.9,
+     "days": 1247
+    },
+    "periods": [
+     [
+      "2022-H1",
+      0.11
+     ],
+     [
+      "2022-H2",
+      0.94
+     ],
+     [
+      "2023-H1",
+      5.27
+     ],
+     [
+      "2023-H2",
+      7.46
+     ],
+     [
+      "2024-H1",
+      12.78
+     ],
+     [
+      "2024-H2",
+      12.81
+     ],
+     [
+      "2025-H1",
+      26.22
+     ],
+     [
+      "2025-H2",
+      30.39
+     ],
+     [
+      "2026-H1",
+      -7.25
+     ],
+     [
+      "2026-H2",
+      -3.29
+     ]
+    ],
+    "stability": {
+     "periods": 10,
+     "positive": 8,
+     "positive_share_pct": 80.0,
+     "median_pct": 6.37,
+     "worst_pct": -7.25,
+     "best_pct": 30.39
+    },
+    "first_day": "2022-01-03"
+   }
+  }
+ }
+}

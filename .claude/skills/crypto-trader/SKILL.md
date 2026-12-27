@@ -5,9 +5,11 @@ description: Operate, review and tune the autonomous crypto spot bot (BTC/ETH/SO
 
 # Crypto trader skill
 
-- Code: `trading/crypto_bot.py` (bot), `trading/strategy.py` (shared strategy)
+- Code: `trading/crypto_bot.py` (bot), `trading/daily_trend.py` (the rule it trades),
+  `trading/strategy.py` (the old pullback rule, selectable with `"type": "pullback"`)
 - Settings: `config/crypto.json`
-- Schedule: `.github/workflows/crypto.yml`, hourly
+- Schedule: `.github/workflows/crypto.yml`, hourly (the rule decides once a day, so late or
+  dropped runs are harmless)
 - Paper portfolio: `state/crypto_paper.json` (cash, open positions with stop/target, closed trades)
 - Log: `logs/crypto.jsonl` (`buy`, `sell`, `closed`, `skip`, `halt`, `summary` events)
 
@@ -17,8 +19,8 @@ description: Operate, review and tune the autonomous crypto spot bot (BTC/ETH/SO
    also needs repo variable `ALLOW_LIVE_CRYPTO=yes` and secrets `EXCHANGE_API_KEY` /
    `EXCHANGE_API_SECRET`. Tell the user to create keys with **trade permission only, withdrawals
    disabled**, and IP-restricted if the exchange allows it.
-2. **Never raise `strategy.risk_pct`, `max_position_pct`, or anything under `risk`** without
-   the user approving the exact new number. Lowering or pausing is always fine.
+2. **Never raise `strategy.allocation_pct`, `max_position_pct`, `risk_pct`, or anything under
+   `risk`** without the user approving the exact new number. Lowering or pausing is always fine.
 3. **Never commit keys.** They live only in GitHub secrets.
 4. Before changing strategy parameters, backtest old vs new with the `strategy-lab` skill and
    show both results. Run `python -m unittest discover -s tests -t .` before every commit.
@@ -37,9 +39,16 @@ description: Operate, review and tune the autonomous crypto spot bot (BTC/ETH/SO
 
 ## How it trades
 
-Trend-pullback on 4h candles, long only (spot): in an uptrend (close and EMA50 above EMA200),
-buy when RSI recovers above 50 after dipping below 40. Stop 2×ATR, target 4×ATR, stop trails at
-3×ATR, exit if price closes below EMA200. Each trade risks 1% of equity, capped at 25% of
-equity per position, 60% total exposure, 3 positions. New entries stop for the day after a 3%
-drawdown. Stops are checked hourly against the last price, not held on the exchange. A fast
-crash between runs can fill worse than the stop.
+Daily trend rule (`type: daily_trend`, since 2026-12-12), long only (spot). Once a day, after
+the 00:00 UTC daily close: hold a coin while its close is above the 200-day SMA **and** above
+its close 90 days ago; otherwise sell it and hold cash. Each run re-reads the last closed daily
+candle and buys or sells so the book matches the rule, so running twice changes nothing.
+Position size is 25% of equity per coin (`allocation_pct`, also capped by `max_position_pct`),
+60% total exposure, 3 positions, so with all three coins long the third gets 10%. New entries
+stop for the day after a 3% drawdown. There is no stop-loss and no profit target: the exit is
+the rule turning off, which can be 20-40% below a peak on a single coin. The backtest behind
+this: `research/backtests/2026-11-18/daily_trend.md` (100% allocation, single asset); with the
+bot's 25%/60% caps expect roughly a quarter to 60% of those percentages.
+
+Old rule (`type: pullback`): 4h trend-pullback with ATR stop/target and trailing stop. It lost
+money on all markets in the 2021-2026 backtests and is kept only for comparison.
