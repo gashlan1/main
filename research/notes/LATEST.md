@@ -1,4 +1,4 @@
-# Daily research note 2026-12-27
+# Daily research note 2026-12-28
 
 Automated. Fixed rules, no fitting, no bot setting changed. Past results are not forecasts.
 
@@ -6,15 +6,15 @@ Automated. Fixed rules, no fitting, no bot setting changed. Past results are not
 
 | Market | bars | first | last | days behind |
 |---|---|---|---|---|
-| BTC | 12960 | 2021-01-01 | 2026-11-30 | 27 |
-| ETH | 12960 | 2021-01-01 | 2026-11-30 | 27 |
-| SOL | 12960 | 2021-01-01 | 2026-11-30 | 27 |
-| XAUUSD | 29065 | 2022-01-02 | 2026-11-30 | 27 |
+| BTC | 12960 | 2021-01-01 | 2026-11-30 | 28 |
+| ETH | 12960 | 2021-01-01 | 2026-11-30 | 28 |
+| SOL | 12960 | 2021-01-01 | 2026-11-30 | 28 |
+| XAUUSD | 29065 | 2022-01-02 | 2026-11-30 | 28 |
 
 ## Paper crypto bot
 
 - Mode **paper**, strategy `daily_trend`, equity **10000**, cash 10000, open positions 0, trades logged 0.
-- Runs: 165 total, 29 in the last 7 days, longest gap 9.8 h, gaps over 26 h: 0, hours since last run: 3.2.
+- Runs: 169 total, 27 in the last 7 days, longest gap 8.3 h, gaps over 26 h: 0, hours since last run: 5.5.
 - Rule vs bot on days the snapshot covers: 206 agree, 64 disagree.
 
 ## Candidate screen (daily rules vs the current SMA200 + momentum rule)
