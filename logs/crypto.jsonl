@@ -171,3 +171,4 @@
 {"event": "summary", "mode": "paper", "strategy": "daily_trend", "equity": 10000, "cash": 10000, "open": [], "long_signals": [], "daily_loss_pct": 0.0, "time": "2026-12-29T00:55:11+00:00"}
 {"event": "summary", "mode": "paper", "strategy": "daily_trend", "equity": 10000, "cash": 10000, "open": [], "long_signals": [], "daily_loss_pct": 0.0, "time": "2026-12-29T08:02:05+00:00"}
 {"event": "summary", "mode": "paper", "strategy": "daily_trend", "equity": 10000, "cash": 10000, "open": [], "long_signals": [], "daily_loss_pct": 0.0, "time": "2026-12-29T16:23:41+00:00"}
+{"event": "summary", "mode": "paper", "strategy": "daily_trend", "equity": 10000, "cash": 10000, "open": [], "long_signals": [], "daily_loss_pct": 0.0, "time": "2026-12-29T22:39:19+00:00"}
