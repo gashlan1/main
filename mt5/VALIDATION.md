@@ -47,8 +47,15 @@ followed on $10,000 and the journal will say "too small to add"; that is expecte
 
 ## 3. Demo forward test, at least 3 months
 
-- Demo account, same broker and symbol you would use later, `.set` defaults, Algo Trading on,
-  VPS or a PC that stays on.
+Two ways to run it; pick one per demo account, never both on the same account:
+
+- **Terminal:** demo account, same broker and symbol you would use later, `.set` defaults,
+  Algo Trading on, VPS or a PC that stays on.
+- **Cloud (no VPS):** the same rule through MetaApi from GitHub Actions
+  (`trading/mt5_bridge.py`, workflow `mt5-demo`, setup in the mt5-gold-trader skill). It logs
+  a summary per day to `logs/mt5_demo.jsonl` and refuses any account that is not a demo.
+
+Then, whichever way:
 - Every week, note in `research/notes/`: equity, open lots, the EA's allocation step from the
   journal, the daily-check lines, and anything the EA skipped (spread, trading disabled, margin).
 - Every month, run `python -m trading.backtest --strategy daily_trend ...` on the broker's

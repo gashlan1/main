@@ -11,6 +11,12 @@ description: Install, configure, backtest and tune the XAUUSD (gold) Expert Advi
   `python -m trading.backtest --strategy daily_trend --csv research/data/XAUUSD_H1.csv --fee-pct 0.02 --min-bars-per-day 12`
   (add `--vol-target-pct 0` to see the fixed-size version the EA used before 1.10)
 - Validation protocol before any money, demo included: `mt5/VALIDATION.md`
+- **Connected demo without a VPS:** `trading/mt5_bridge.py` runs the same rule on an MT5 demo
+  account through MetaApi (metaapi.cloud, REST, free tier for one account) from GitHub Actions
+  (`.github/workflows/mt5_demo.yml`, daily 01:25 UTC). Config `config/mt5_demo.json`; log
+  `logs/mt5_demo.jsonl`; state `state/mt5_demo.json`. Demo accounts only: the bridge halts on
+  any account whose type is not ACCOUNT_TRADE_MODE_DEMO, and sends orders only with
+  `--execute` plus env `MT5_DEMO_EXECUTE=yes`.
 - Old EA kept for comparison: `mt5/XAUUSD_TrendPullback.mq5` (rules in `trading/strategy.py`);
   it lost money on 2022-2026 gold history in every tested setting.
 - The EA runs **inside the user's MT5 terminal** (their PC or a Windows VPS). It can't run on
@@ -31,6 +37,26 @@ description: Install, configure, backtest and tune the XAUUSD (gold) Expert Advi
    sync, and backtest before/after (strategy-lab skill or MT5 Strategy Tester).
 4. You can't compile MQL5 here. After editing the EA, tell the user to press **Compile (F7)** in
    MetaEditor and paste back any errors.
+
+## Connected demo through MetaApi (walk the user through this)
+
+1. MT5 terminal → File → Open an Account → pick a demo server (MetaQuotes-Demo or the broker's
+   demo) → note login, password and server name.
+2. Sign up at app.metaapi.cloud (free tier: one account). Accounts → Add account → MT5, the
+   login/password/server from step 1, region (keep it; it is in the API hostnames) → Deploy.
+   Copy the **account id** and, from the API access page, the **token**.
+3. GitHub repo → Settings → Secrets: `METAAPI_TOKEN`, `METAAPI_ACCOUNT_ID`. Variables:
+   `METAAPI_ENABLED=yes` (turns the workflow on), `MT5_DEMO_EXECUTE=yes` (lets it send orders;
+   leave unset for a week of dry runs first). If the region is not new-york, set `"region"` in
+   `config/mt5_demo.json`.
+4. Run the `mt5-demo` workflow by hand once (workflow_dispatch, execute unticked). The summary
+   line in `logs/mt5_demo.jsonl` shows broker, server, equity, `want_long`, `alloc_pct` and the
+   actions it *would* take.
+5. Compare with the Python backtest on the same dates as `mt5/VALIDATION.md` step 3 says.
+
+Never put the token or account id in the repo or in chat. The bridge reads only the
+environment. The EA in the user's own terminal and the bridge must not run on the same demo
+account at once (both would manage "DT long" positions).
 
 ## Install (walk the user through this)
 
