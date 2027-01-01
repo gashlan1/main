@@ -31,6 +31,8 @@ import walk_forward as wf  # noqa: E402
 
 CURRENT = "sma200_mom (current bot)"
 MIN_TRADES = 30
+# Rules already running, per market: the note reports them but no longer proposes them.
+ADOPTED = {"XAUUSD": {"sma200_mom_volscaled"}}   # gold EA 1.10+, approved 2026-12-22
 
 
 def ratio(r):
@@ -143,6 +145,12 @@ def to_markdown(note):
                          f"{f['max_drawdown_pct']:.1f} | {f['trades']} | {f['profit_factor']} |")
         lines.append("")
     lines += ["## Proposals (not applied)", ""]
+    for m, rules in ADOPTED.items():
+        for rule in sorted(rules):
+            if any(mm == m and r["rule"] == rule for mm, r in proposals):
+                lines.append(f"- {m}: `{rule}` still passes all screens; it is already the rule the gold EA runs "
+                             "(InpVolTargetPct 15), so nothing to change.")
+    proposals = [(m, r) for m, r in proposals if r["rule"] not in ADOPTED.get(m, ())]
     if proposals:
         for m, r in proposals:
             lines.append(f"- **{m}: {r['rule']}** passed all screens (OOS {r['oos_return_pct']:.1f} %, positive half-years "

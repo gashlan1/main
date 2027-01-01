@@ -25,7 +25,7 @@
 //|          comparison. Demo account / Strategy Tester first.       |
 //+------------------------------------------------------------------+
 #property copyright "gashlan1"
-#property version   "1.10"
+#property version   "1.11"
 #property description "Gold daily SMA200 + momentum trend follower, long only, vol-scaled size, hard risk limits"
 
 #include <Trade\Trade.mqh>
@@ -162,10 +162,11 @@ void CloseMine(string why)
 //+------------------------------------------------------------------+
 //| Reduce the holding by `lots`, partially closing tickets in turn  |
 //+------------------------------------------------------------------+
-void ReduceMine(double lots, string why)
+bool ReduceMine(double lots, string why)
   {
    double vmin = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
    double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
+   if(step <= 0) return(false);
    for(int i = PositionsTotal() - 1; i >= 0 && lots >= step - 1e-9; i--)
      {
       ulong t = PositionGetTicket(i);
@@ -181,6 +182,7 @@ void ReduceMine(double lots, string why)
                   ok ? "ok" : trade.ResultRetcodeDescription());
       if(ok) lots -= part;
      }
+   return(lots < step - 1e-9);   // false = some partial close failed; caller retries next bar
   }
 
 //+------------------------------------------------------------------+
@@ -201,6 +203,7 @@ double LotsForAllocation(double price, double allocPct, double currentLots)
    double step = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);
    double vmin = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);
    double vmax = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);
+   if(step <= 0 || vmin <= 0) return(0);
    lots = MathFloor(lots / step + 1e-9) * step;
    if(lots < vmin) return(0);   // never round the allocation up to the minimum lot
    return(NormalizeDouble(MathMin(lots, vmax), 2));
@@ -217,7 +220,7 @@ int WantLong()
    ArraySetAsSeries(sma, true);
    if(CopyClose(_Symbol, PERIOD_D1, 0, need, close) != need) return(-1);
    if(CopyBuffer(hSma, 0, 0, 2, sma) != 2) return(-1);
-   if(sma[1] <= 0 || Bars(_Symbol, PERIOD_D1) < InpSmaDays + 1) return(-1);
+   if(sma[1] <= 0 || sma[1] == EMPTY_VALUE || Bars(_Symbol, PERIOD_D1) < InpSmaDays + 1) return(-1);
    if(close[1] <= sma[1]) return(0);
    if(InpUseMomentum && close[1] <= close[1 + InpMomDays]) return(0);
    return(1);
@@ -239,7 +242,7 @@ double TargetAllocationPct()
    ArraySetAsSeries(close, true);
    if(CopyClose(_Symbol, PERIOD_D1, 0, need, close) != need) return(-1);
    double r[];
-   ArrayResize(r, InpVolLookback);
+   if(ArrayResize(r, InpVolLookback) != InpVolLookback) return(-1);
    double mean = 0;
    for(int k = 0; k < InpVolLookback; k++)
      {
@@ -270,7 +273,8 @@ bool BuyLots(double lots, string comment)
    if(InpDisasterStopPct > 0)
      {
       double minDist = (SymbolInfoInteger(_Symbol, SYMBOL_TRADE_STOPS_LEVEL) + 1) * _Point;
-      sl = NormalizeDouble(MathMin(price * (1 - InpDisasterStopPct / 100.0), price - minDist), _Digits);
+      double bid = SymbolInfoDouble(_Symbol, SYMBOL_BID);   // the server checks a buy's SL against bid
+      sl = NormalizeDouble(MathMin(price * (1 - InpDisasterStopPct / 100.0), bid - minDist), _Digits);
      }
    bool ok = trade.Buy(lots, _Symbol, price, sl, 0, comment);
    PrintFormat("%s %.2f lots @ %.2f SL %.2f -> %s", comment, lots, price, sl, ok ? "ok" : trade.ResultRetcodeDescription());
@@ -302,7 +306,7 @@ void TryEnter(double allocPct)
 //+------------------------------------------------------------------+
 void Rebalance(double allocPct, double currentLots)
   {
-   double stored = GlobalVariableCheck(gvAlloc) ? GlobalVariableGet(gvAlloc) : -1;
+   double stored = GlobalVariableCheck(gvAlloc) ? GlobalVariableGet(gvAlloc) : -1.0;
    if(stored < 0)
      {   // restarted terminal or position opened by an older build: adopt the current step
       GlobalVariableSet(gvAlloc, allocPct);
@@ -322,8 +326,7 @@ void Rebalance(double allocPct, double currentLots)
    if(diff <= -step + 1e-9)
      {
       if(target <= 0) { CloseMine("vol scaling below minimum lot"); return; }
-      ReduceMine(-diff, "vol scaling down");
-      GlobalVariableSet(gvAlloc, allocPct);
+      if(ReduceMine(-diff, "vol scaling down")) GlobalVariableSet(gvAlloc, allocPct);
      }
    else if(diff >= step - 1e-9)
      {
@@ -346,7 +349,7 @@ void OnTick()
      }
 
    datetime bar = iTime(_Symbol, PERIOD_D1, 0);
-   if(bar == lastBar) return;   // everything below runs once per new daily bar
+   if(bar == 0 || bar == lastBar) return;   // everything below runs once per new daily bar
 
    int want = WantLong();
    if(want < 0) return;         // history not ready; retry next tick

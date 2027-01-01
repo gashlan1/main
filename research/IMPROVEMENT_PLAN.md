@@ -163,7 +163,7 @@ Taken 2026-12-12 (paper/demo only; nothing here trades real money):
 8. **Vol-scaled sizing shipped to the gold EA (2026-12-21).** The one candidate that passed all
    four screens on 2026-12-19 is now in `trading/daily_trend.py` (`vol_target_pct`,
    `vol_lookback`, `vol_step_pct`, `vol_floor_pct`), in `trading/backtest.py` (positions are
-   resized at the next open, fee on the traded part) and in `mt5/XAUUSD_DailyTrend.mq5` 1.10
+   resized at the next open, fee on the traded part) and in `mt5/XAUUSD_DailyTrend.mq5` 1.11
    (`InpVolTargetPct` 15, partial close / add when the 25 % step changes, step remembered in a
    terminal global so a restart never trades). Old vs new on 2022-2026 gold, $10,000, 0.02 %
    fee: fixed size +132.4 % / max DD 20.1 % / 8 round trips; 15 % target +108.6 % / 6.5 % / 8
@@ -176,6 +176,15 @@ Taken 2026-12-12 (paper/demo only; nothing here trades real money):
    **User approved the 15 % default on 2026-12-22** ("do what's better"); it is settled, not a
    proposal. Changing the target, step or floor again needs a new before/after backtest and
    the user's explicit yes.
+9. **Connected MT5 demo without a VPS (2027-01-01).** `trading/mt5_bridge.py` runs the daily
+   rule with the EA's sizing and caps on an MT5 demo account through MetaApi REST, from the
+   `mt5-demo` Action once a day. Demo-only by construction (account type check), dry-run unless
+   `MT5_DEMO_EXECUTE=yes`, secrets only in GitHub. Purpose: the three-month forward test in
+   `mt5/VALIDATION.md` without a Windows machine, with a log the research loop can compare to
+   the backtest. Skills/connectors reviewed the same day: the TradeBook MT5 plugin (EA backtest
+   check, signal comparison, lot sizing) and TradingCalc are worth adding for review work; the
+   FMP market-data connector is installed but not connected and could become a second daily
+   gold price source. No connector trades for us; none should.
 
 What to watch next: the paper log should show one `summary` per run with `long_signals`,
 and a `buy`/`sell` only when a coin crosses the rule. Compare the paper equity curve with the

@@ -10,14 +10,17 @@ window.HEMLINE = {
     applicationsClose: "2027-01-15T23:59:00Z",
     showDate: "2027-02-20T18:00:00Z",
     contactEmail: "hello@hemline.example",
-    instagram: "@hemline.hub"
+    instagram: "@hemline.hub",
+    /* Media. Replace with your own films and photos; paths are relative to site/. */
+    heroVideo: { mp4: "assets/media/hero-silk.mp4", webm: "assets/media/hero-silk.webm", poster: "assets/media/hero-poster.jpg" },
+    seasonFilm: { mp4: "assets/media/lookbook.mp4", poster: "assets/media/aya-01.jpg", title: "AW26 in six looks", length: "0:26" }
   },
 
   disciplines: ["Womenswear", "Menswear", "Couture", "Knitwear", "Tailoring", "Accessories", "Streetwear", "Bridal"],
 
   designers: [
     {
-      slug: "aya-khalil", name: "Aya Khalil", label: "Aya Khalil Atelier",
+      slug: "aya-khalil", reel: "assets/media/reel-aya-khalil.mp4", name: "Aya Khalil", label: "Aya Khalil Atelier",
       city: "Jeddah", country: "Saudi Arabia", discipline: "Couture", founded: 2019,
       spot: "front-row",
       bio: "Hand-draped eveningwear built on a single uncut length of silk. Aya trained in pattern cutting in Milan and returned home to work with weavers in Al-Ahsa. Each gown is made to measure, numbered, and never repeated.",
@@ -27,7 +30,7 @@ window.HEMLINE = {
       pieces: 4
     },
     {
-      slug: "tomas-reinholt", name: "Tomás Reinholt", label: "REINHOLT",
+      slug: "tomas-reinholt", reel: "assets/media/reel-tomas-reinholt.mp4", name: "Tomás Reinholt", label: "REINHOLT",
       city: "Copenhagen", country: "Denmark", discipline: "Tailoring", founded: 2016,
       spot: "front-row",
       bio: "Soft tailoring with no shoulder padding and a half-canvas chest, cut for people who cycle to work. Reinholt uses deadstock wool from Yorkshire mills and keeps every jacket in production for five years.",
@@ -57,7 +60,7 @@ window.HEMLINE = {
       pieces: 3
     },
     {
-      slug: "ken-arai", name: "Ken Arai", label: "ARAI",
+      slug: "ken-arai", reel: "assets/media/reel-ken-arai.mp4", name: "Ken Arai", label: "ARAI",
       city: "Osaka", country: "Japan", discipline: "Menswear", founded: 2014,
       spot: "front-row",
       bio: "Oversized outerwear in 21 oz Okayama selvedge and waxed cotton. Ken designs around one idea per season and shows it in a single look, photographed in his own neighbourhood.",
@@ -100,7 +103,7 @@ window.HEMLINE = {
 
   /* categories: Dress, Outerwear, Tailoring, Knit, Trousers, Shirt, Bag, Skirt */
   pieces: [
-    { slug: "aya-01", designer: "aya-khalil", look: 1, name: "Nahr gown", category: "Dress", season: "AW26",
+    { slug: "aya-01", image: "assets/media/aya-01.jpg", designer: "aya-khalil", look: 1, name: "Nahr gown", category: "Dress", season: "AW26",
       fabric: "100% mulberry silk charmeuse, 22 momme", colour: "Oxblood", edition: "1 of 1", sizes: "Made to measure",
       price: "SAR 18,500", madeIn: "Jeddah", palette: ["#6B1E2B", "#A3283A", "#2A0C12"], angle: 160,
       notes: "Draped from one 7 m length with no cut lines through the body. Hem weighted with hand-sewn brass chain." },
@@ -117,7 +120,7 @@ window.HEMLINE = {
       price: "SAR 16,000", madeIn: "Jeddah", palette: ["#1B1420", "#3A2A3F", "#6B1E2B"], angle: 120,
       notes: "Bias cut, open back, no fastenings." },
 
-    { slug: "rein-01", designer: "tomas-reinholt", look: 1, name: "Cykel jacket", category: "Tailoring", season: "AW26",
+    { slug: "rein-01", image: "assets/media/rein-01.jpg", designer: "tomas-reinholt", look: 1, name: "Cykel jacket", category: "Tailoring", season: "AW26",
       fabric: "Deadstock Yorkshire wool flannel, 380 g", colour: "Slate", edition: "Made to order", sizes: "44 to 56",
       price: "DKK 7,900", madeIn: "Copenhagen", palette: ["#2B2F3A", "#4A5061", "#8A8F9C"], angle: 150,
       notes: "Half-canvas, unpadded shoulder, extra-high armhole for riding. Action pleat at back." },
@@ -130,7 +133,7 @@ window.HEMLINE = {
       price: "DKK 11,500", madeIn: "Copenhagen", palette: ["#1F2638", "#2B2F3A", "#556080"], angle: 170,
       notes: "Raglan sleeve, storm collar, horn buttons." },
 
-    { slug: "oka-01", designer: "nia-okafor", look: 1, name: "Yaba cardigan", category: "Knit", season: "AW26",
+    { slug: "oka-01", image: "assets/media/oka-01.jpg", designer: "nia-okafor", look: 1, name: "Yaba cardigan", category: "Knit", season: "AW26",
       fabric: "Recycled cashmere, 12 gauge, 41,200 stitches", colour: "Turmeric", edition: "Edition of 40", sizes: "XS to XL",
       price: "NGN 480,000", madeIn: "Lagos", palette: ["#D9A441", "#E8C170", "#9A6F22"], angle: 45,
       notes: "Fully fashioned, no cut edges, linked by hand." },
@@ -143,7 +146,7 @@ window.HEMLINE = {
       price: "NGN 260,000", madeIn: "Lagos", palette: ["#4A3A2A", "#6E5742", "#A68B6D"], angle: 110,
       notes: "Knitted to shape with a slip lining." },
 
-    { slug: "mar-01", designer: "lucie-marchetti", look: 1, name: "Ouvrière jacket", category: "Outerwear", season: "AW26",
+    { slug: "mar-01", image: "assets/media/mar-01.jpg", designer: "lucie-marchetti", look: 1, name: "Ouvrière jacket", category: "Outerwear", season: "AW26",
       fabric: "Lyon silk jacquard, cotton backed", colour: "Forest", edition: "Edition of 20", sizes: "34 to 44",
       price: "EUR 1,450", madeIn: "Lyon", palette: ["#3A5A4A", "#56765F", "#1E3328"], angle: 140,
       notes: "Chore-coat pattern, three patch pockets, corozo buttons." },
@@ -156,7 +159,7 @@ window.HEMLINE = {
       price: "EUR 620", madeIn: "Lyon", palette: ["#E9E6DC", "#D6D2C4", "#B9C5B0"], angle: 190,
       notes: "Dropped shoulder, mother-of-pearl buttons." },
 
-    { slug: "arai-01", designer: "ken-arai", look: 1, name: "Kōjō parka", category: "Outerwear", season: "AW26",
+    { slug: "arai-01", image: "assets/media/arai-01.jpg", designer: "ken-arai", look: 1, name: "Kōjō parka", category: "Outerwear", season: "AW26",
       fabric: "21 oz Okayama selvedge denim, waxed", colour: "Indigo", edition: "Edition of 60", sizes: "S to XXL",
       price: "JPY 128,000", madeIn: "Osaka", palette: ["#1C2233", "#2E3A5C", "#4F5B7A"], angle: 160,
       notes: "Oversized, fishtail hem, copper hardware. Will fade." },
@@ -169,7 +172,7 @@ window.HEMLINE = {
       price: "JPY 58,000", madeIn: "Osaka", palette: ["#C4B8A4", "#A8987E", "#7B6B55"], angle: 30,
       notes: "Four pockets, snap front." },
 
-    { slug: "bran-01", designer: "sofia-brandao", look: 1, name: "Ribeira tote", category: "Bag", season: "AW26",
+    { slug: "bran-01", image: "assets/media/bran-01.jpg", designer: "sofia-brandao", look: 1, name: "Ribeira tote", category: "Bag", season: "AW26",
       fabric: "Vegetable-tanned Portuguese leather, 2.4 mm", colour: "Cognac", edition: "Edition of 100", sizes: "38 × 32 × 14 cm",
       price: "EUR 540", madeIn: "Porto", palette: ["#7A4A2A", "#A3673A", "#4A2C18"], angle: 135,
       notes: "One seam, brass feet, unlined. Lifetime repair." },

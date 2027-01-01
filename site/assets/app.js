@@ -51,6 +51,7 @@
     const words = ["Independent", "designers,", "shown", "<em>properly.</em>"];
     return `
 <section class="hero">
+  ${S.heroVideo ? `<video class="hero-video" autoplay muted loop playsinline preload="auto" poster="${esc(S.heroVideo.poster)}" aria-hidden="true">${S.heroVideo.webm ? `<source src="${esc(S.heroVideo.webm)}" type="video/webm">` : ""}<source src="${esc(S.heroVideo.mp4)}" type="video/mp4"></video><div class="hero-veil" aria-hidden="true"></div>` : ""}
   <canvas class="hero-canvas" id="threads" aria-hidden="true"></canvas>
   <div class="inner">
     <div class="hero-season"><i></i>${esc(S.season)} season · ${openSeats().length} front-row ${openSeats().length === 1 ? "seat" : "seats"} open</div>
@@ -65,9 +66,9 @@
         </div>
       </div>
       <div class="hero-stats">
-        <div class="stat"><b class="num">${D.designers.length}</b><span>Designers</span></div>
-        <div class="stat"><b class="num">${D.pieces.length}</b><span>Pieces</span></div>
-        <div class="stat"><b class="num">${cities.length}</b><span>Cities</span></div>
+        <div class="stat"><b class="num" data-count="${D.designers.length}">${D.designers.length}</b><span>Designers</span></div>
+        <div class="stat"><b class="num" data-count="${D.pieces.length}">${D.pieces.length}</b><span>Pieces</span></div>
+        <div class="stat"><b class="num" data-count="${cities.length}">${cities.length}</b><span>Cities</span></div>
       </div>
     </div>
   </div>
@@ -85,7 +86,7 @@
       ${fr.map((d, i) => {
         const p = piecesOf(d.slug)[0];
         return `<a class="fr-card rv rv-d${i}" href="#d-${d.slug}" data-tilt>
-          ${fabric(p.palette, p.angle, null, p.image)}
+          ${d.reel ? `<video class="fr-reel" muted loop playsinline preload="metadata" poster="${esc(p.image || "")}" data-reel><source src="${esc(d.reel)}" type="video/mp4"></video>` : fabric(p.palette, p.angle, null, p.image)}
           <div class="fr-veil"></div>
           <span class="fr-seat">Seat ${seatOf(d.slug).seat}</span>
           <span class="fr-go">${arrow}</span>
@@ -95,6 +96,20 @@
     </div>
   </div>
 </section>
+
+${S.seasonFilm ? `<section class="band film-band">
+  <div class="inner">
+    <div class="band-head rv">
+      <div><span class="eyebrow">Season film</span><h2>${esc(S.seasonFilm.title).replace(/ in /, " <em>in</em> ")}</h2></div>
+      <p>Thirty seconds, six looks, no voice-over. Sound is off until you press play.</p>
+    </div>
+    <div class="film rv" id="film" data-tilt>
+      <video class="film-video" playsinline preload="metadata" poster="${esc(S.seasonFilm.poster)}" id="film-video"><source src="${esc(S.seasonFilm.mp4)}" type="video/mp4"></video>
+      <button class="film-play" id="film-play" aria-label="Play the season film"><span class="film-ring"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <div class="film-meta"><span class="eyebrow">${esc(S.season)} · ${esc(S.seasonFilm.length)}</span><span class="film-looks">${D.spots.frontRow.seats.filter((s) => s.designer).map((s) => esc(designer(s.designer).label)).join(" · ")}</span></div>
+    </div>
+  </div>
+</section>` : ""}
 
 <section class="band">
   <div class="inner">
@@ -116,6 +131,8 @@
     <div style="margin-top:1.6rem"><a class="btn" href="#designers">All designers ${arrow}</a></div>
   </div>
 </section>
+
+<div class="marquee-big" aria-hidden="true"><div class="marquee-track">${(() => { const names = D.designers.map((d) => `<span>${esc(d.label)}</span><i></i>`).join(""); return names + names; })()}</div></div>
 
 <section class="band">
   <div class="inner">
@@ -262,7 +279,7 @@
           const d = s.designer ? designer(s.designer) : null;
           const st = s.status === "taken" ? "Taken" : s.status === "open" ? "Open" : "Waitlist";
           const inner = d
-            ? `<div class="seat-who">${esc(d.label)}<small>${esc(d.discipline)} · ${esc(d.city)}</small></div><div class="seat-pal">${d.palette.map((c) => `<i style="background:${c}"></i>`).join("")}</div>`
+            ? `${(() => { const hp = piecesOf(d.slug)[0]; return hp && hp.image ? `<img class="seat-img" src="${esc(hp.image)}" alt="">` : ""; })()}<div class="seat-who">${esc(d.label)}<small>${esc(d.discipline)} · ${esc(d.city)}</small></div><div class="seat-pal">${d.palette.map((c) => `<i style="background:${c}"></i>`).join("")}</div>`
             : s.status === "open"
               ? `<div class="seat-who">Your label here<small>${esc(S.nextSeason)} season</small></div><span class="seat-cta">Apply ${arrow}</span>`
               : `<div class="seat-who">Reserved<small>Join the waitlist</small></div><span class="seat-cta">Waitlist ${arrow}</span>`;
@@ -429,7 +446,7 @@
     mount(html, name, h, () => {
       if (h === "designers") { renderDesignerList(); bindDesignerFilters(); }
       if (h === "pieces") { renderPieceGrid(); bindPieceFilters(); }
-      if (h === "home" || h === "") { buildTicker(); startThreads(); }
+      if (h === "home" || h === "") { buildTicker(); startThreads(); bindReels(); bindFilm(); countUp(); }
       if (h === "exclusive") startCountdown();
       if (h.startsWith("join")) bindForm();
     });
@@ -443,7 +460,7 @@
       view.classList.remove("leaving"); view.classList.add("entering");
       setTimeout(() => view.classList.remove("entering"), 600);
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
-      setActive(name); bindReveal(); bindTilt(); bindCopy();
+      setActive(name); bindReveal(); bindTilt(); bindCopy(); bindMagnetic();
       document.getElementById("mobile-nav").hidden = true;
       document.getElementById("menu-btn").setAttribute("aria-expanded", "false");
       if (after) after();
@@ -602,6 +619,35 @@
   function toast(msg) {
     if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "toast"; document.body.appendChild(toastEl); }
     toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 1800);
+  }
+
+  // reels: play only while on screen (and on hover with a fine pointer)
+  function bindReels() {
+    const vids = [...document.querySelectorAll("video[data-reel]")]; if (!vids.length) return;
+    const ro = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !reduced) { v.play().catch(() => {}); } else { v.pause(); } }), { threshold: 0.25 });
+    vids.forEach((v) => { v.playbackRate = 1; ro.observe(v); });
+  }
+  function bindFilm() {
+    const wrap = document.getElementById("film"), v = document.getElementById("film-video"), btn = document.getElementById("film-play"); if (!wrap || !v || !btn) return;
+    const start = () => { wrap.classList.add("playing"); v.controls = true; v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); };
+    btn.addEventListener("click", start);
+    v.addEventListener("ended", () => { wrap.classList.remove("playing"); v.controls = false; v.load(); });
+  }
+  function countUp() {
+    if (reduced) return;
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+      const tick = (now) => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  }
+  function bindMagnetic() {
+    if (reduced || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    document.querySelectorAll(".btn:not([data-mag])").forEach((b) => {
+      b.setAttribute("data-mag", "1");
+      b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); b.style.setProperty("--mx", ((e.clientX - r.left - r.width / 2) * 0.18) + "px"); b.style.setProperty("--my", ((e.clientY - r.top - r.height / 2) * 0.3) + "px"); });
+      b.addEventListener("pointerleave", () => { b.style.setProperty("--mx", "0px"); b.style.setProperty("--my", "0px"); });
+    });
   }
 
   // cursor glow

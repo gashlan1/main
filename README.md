@@ -47,7 +47,9 @@ block US IPs, so GitHub-hosted runners can't reach them.
 3. Open it in MetaEditor (F4) and press Compile (F7).
 4. Turn on **Algo Trading**, then drag the EA onto an XAUUSD chart (any timeframe; it reads D1).
 5. Backtest first in the Strategy Tester (Ctrl+R) on 3+ years of D1 data.
-6. To run 24/5, host MT5 on a Windows VPS.
+6. To run 24/5, host MT5 on a Windows VPS, **or** skip the VPS: `trading/mt5_bridge.py` runs the
+   same rule on a demo account through MetaApi from the `mt5-demo` GitHub Action (demo accounts
+   only, orders only when `MT5_DEMO_EXECUTE=yes`). Setup steps are in the mt5-gold-trader skill.
 
 Defaults (`mt5/XAUUSD_DailyTrend.set`): up to 100 % of equity as notional when long (1x, no
 leverage), scaled down to a 15 % volatility target in 25 % steps, 3 % daily loss lock, 10 %

@@ -1,0 +1,23 @@
+{
+  "mode": "demo",
+  "trading_enabled": true,
+  "symbol": "XAUUSD",
+  "region": "new-york",
+  "strategy": {
+    "type": "daily_trend",
+    "sma_days": 200,
+    "momentum_days": 90,
+    "use_momentum": true,
+    "allocation_pct": 100.0,
+    "vol_target_pct": 15.0,
+    "vol_lookback": 20,
+    "vol_step_pct": 25.0,
+    "vol_floor_pct": 25.0
+  },
+  "risk": {
+    "max_daily_loss_pct": 3.0,
+    "max_spread_points": 60,
+    "max_margin_pct": 30.0,
+    "disaster_stop_pct": 10.0
+  }
+}
