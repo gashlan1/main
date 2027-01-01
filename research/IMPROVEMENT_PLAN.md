@@ -178,13 +178,18 @@ Taken 2026-12-12 (paper/demo only; nothing here trades real money):
    the user's explicit yes.
 9. **Connected MT5 demo without a VPS (2027-01-01).** `trading/mt5_bridge.py` runs the daily
    rule with the EA's sizing and caps on an MT5 demo account through MetaApi REST, from the
-   `mt5-demo` Action once a day. Demo-only by construction (account type check), dry-run unless
+   `mt5-demo` Action every weekday. Demo-only by construction (account type check), dry-run unless
    `MT5_DEMO_EXECUTE=yes`, secrets only in GitHub. Purpose: the three-month forward test in
    `mt5/VALIDATION.md` without a Windows machine, with a log the research loop can compare to
    the backtest. Skills/connectors reviewed the same day: the TradeBook MT5 plugin (EA backtest
    check, signal comparison, lot sizing) and TradingCalc are worth adding for review work; the
    FMP market-data connector is installed but not connected and could become a second daily
    gold price source. No connector trades for us; none should.
+   **Corrected before first use (2027-01-01):** the loss lock reset its baseline on every daily
+   run and never fired (now compares with the previous run); exits closed every gold position on
+   the account (now only our magic number, by position id); broker lot limits and margin were
+   read from the wrong fields; dry runs recorded sizes they had not traded. MetaApi is paid, not
+   free as first written. The bridge has still only been run against a fake client.
 
 What to watch next: the paper log should show one `summary` per run with `long_signals`,
 and a `buy`/`sell` only when a coin crosses the rule. Compare the paper equity curve with the

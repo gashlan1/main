@@ -2,6 +2,7 @@
   "mode": "demo",
   "trading_enabled": true,
   "symbol": "XAUUSD",
+  "magic": 20261212,
   "region": "new-york",
   "strategy": {
     "type": "daily_trend",

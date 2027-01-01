@@ -53,7 +53,9 @@ Two ways to run it; pick one per demo account, never both on the same account:
   Algo Trading on, VPS or a PC that stays on.
 - **Cloud (no VPS):** the same rule through MetaApi from GitHub Actions
   (`trading/mt5_bridge.py`, workflow `mt5-demo`, setup in the mt5-gold-trader skill). It logs
-  a summary per day to `logs/mt5_demo.jsonl` and refuses any account that is not a demo.
+  a summary per weekday to `logs/mt5_demo.jsonl` and refuses any account that is not a demo.
+  MetaApi is a paid service. Unlike the EA, which checks the 3 % daily loss on every tick, the
+  bridge checks it once per run against the previous run, so results can differ on such days.
 
 Then, whichever way:
 - Every week, note in `research/notes/`: equity, open lots, the EA's allocation step from the

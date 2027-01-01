@@ -12,11 +12,13 @@ description: Install, configure, backtest and tune the XAUUSD (gold) Expert Advi
   (add `--vol-target-pct 0` to see the fixed-size version the EA used before 1.10)
 - Validation protocol before any money, demo included: `mt5/VALIDATION.md`
 - **Connected demo without a VPS:** `trading/mt5_bridge.py` runs the same rule on an MT5 demo
-  account through MetaApi (metaapi.cloud, REST, free tier for one account) from GitHub Actions
-  (`.github/workflows/mt5_demo.yml`, daily 01:25 UTC). Config `config/mt5_demo.json`; log
+  account through MetaApi (metaapi.cloud, REST, **a paid service**) from GitHub Actions
+  (`.github/workflows/mt5_demo.yml`, weekdays 01:25 UTC). Config `config/mt5_demo.json`; log
   `logs/mt5_demo.jsonl`; state `state/mt5_demo.json`. Demo accounts only: the bridge halts on
   any account whose type is not ACCOUNT_TRADE_MODE_DEMO, and sends orders only with
-  `--execute` plus env `MT5_DEMO_EXECUTE=yes`.
+  `--execute` plus env `MT5_DEMO_EXECUTE=yes`. It manages only positions with its magic number.
+  Its loss lock compares equity with the previous run, so it cannot stop a loss during the day;
+  between runs only the 10 % disaster stop at the broker protects the position.
 - Old EA kept for comparison: `mt5/XAUUSD_TrendPullback.mq5` (rules in `trading/strategy.py`);
   it lost money on 2022-2026 gold history in every tested setting.
 - The EA runs **inside the user's MT5 terminal** (their PC or a Windows VPS). It can't run on
@@ -42,7 +44,10 @@ description: Install, configure, backtest and tune the XAUUSD (gold) Expert Advi
 
 1. MT5 terminal → File → Open an Account → pick a demo server (MetaQuotes-Demo or the broker's
    demo) → note login, password and server name.
-2. Sign up at app.metaapi.cloud (free tier: one account). Accounts → Add account → MT5, the
+2. Cost first: tell the user to read metaapi.cloud pricing before adding a card. On 2027-01-01
+   it listed a $30/month subscription (one-time trial, one MT account included) plus
+   pay-as-you-go account hosting. Running the EA in their own Windows MT5 costs nothing extra.
+   Then sign up at app.metaapi.cloud. Accounts → Add account → MT5, the
    login/password/server from step 1, region (keep it; it is in the API hostnames) → Deploy.
    Copy the **account id** and, from the API access page, the **token**.
 3. GitHub repo → Settings → Secrets: `METAAPI_TOKEN`, `METAAPI_ACCOUNT_ID`. Variables:
@@ -56,7 +61,9 @@ description: Install, configure, backtest and tune the XAUUSD (gold) Expert Advi
 
 Never put the token or account id in the repo or in chat. The bridge reads only the
 environment. The EA in the user's own terminal and the bridge must not run on the same demo
-account at once (both would manage "DT long" positions).
+account at once (they share a magic number, so both would manage the same positions). Use a
+hedging demo account: on a netting account MT5 merges hand-opened gold trades into the bridge's
+position and it can no longer tell them apart.
 
 ## Install (walk the user through this)
 
