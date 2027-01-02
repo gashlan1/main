@@ -1,4 +1,4 @@
-# Daily research note 2027-01-01
+# Daily research note 2027-01-02
 
 Automated. Fixed rules, no fitting, no bot setting changed. Past results are not forecasts.
 
@@ -6,16 +6,16 @@ Automated. Fixed rules, no fitting, no bot setting changed. Past results are not
 
 | Market | bars | first | last | days behind |
 |---|---|---|---|---|
-| BTC | 13146 | 2021-01-01 | 2026-12-31 | 1 |
-| ETH | 13146 | 2021-01-01 | 2026-12-31 | 1 |
-| SOL | 13146 | 2021-01-01 | 2026-12-31 | 1 |
-| XAUUSD | 29567 | 2022-01-02 | 2026-12-31 | 1 |
+| BTC | 13146 | 2021-01-01 | 2026-12-31 | 2 |
+| ETH | 13146 | 2021-01-01 | 2026-12-31 | 2 |
+| SOL | 13146 | 2021-01-01 | 2026-12-31 | 2 |
+| XAUUSD | 29567 | 2022-01-02 | 2026-12-31 | 2 |
 
 ## Paper crypto bot
 
 - Mode **paper**, strategy `daily_trend`, equity **10000**, cash 10000, open positions 0, trades logged 0.
-- Runs: 182 total, 25 in the last 7 days, longest gap 10.3 h, gaps over 26 h: 0, hours since last run: 7.4.
-- Rule vs bot on days the snapshot covers: 482 agree, 64 disagree.
+- Runs: 186 total, 25 in the last 7 days, longest gap 10.3 h, gaps over 26 h: 0, hours since last run: 1.3.
+- Rule vs bot on days the snapshot covers: 488 agree, 64 disagree.
 
 ## Candidate screen (daily rules vs the current SMA200 + momentum rule)
 
@@ -100,6 +100,7 @@ Columns: out-of-sample return / max DD %, full return / max DD %, trades, share 
 
 ## Proposals (not applied)
 
-- **XAUUSD: sma200_mom_volscaled** passed all screens (OOS 33.4 %, positive half-years 78 %, worst -2.0 %, return/DD 15.98 vs 6.59). Next step: keep it on the daily note for a month of fresh data, then paper trade it beside the current rule.
+- XAUUSD: `sma200_mom_volscaled` still passes all screens; it is already the rule the gold EA runs (InpVolTargetPct 15), so nothing to change.
+- No rule passed all screens today.
 
 Any change to a bot or EA parameter still needs the owner's explicit approval of the exact value (see the trading skills). Paper and demo only.
