@@ -1,0 +1,142 @@
+{
+ "BTC": {
+  "full": {
+   "start": "2021-01-01 00:00",
+   "end": "2026-12-31 20:00",
+   "bars": 13146,
+   "warmup_bars_prepended": 0,
+   "return_pct": 69.68,
+   "max_drawdown_pct": 77.04,
+   "price_change_pct": 70.74,
+   "first_open": 28923.63,
+   "last_close": 49382.95
+  },
+  "in_sample": {
+   "start": "2021-01-01 00:00",
+   "end": "2025-03-14 12:00",
+   "bars": 9202,
+   "warmup_bars_prepended": 0,
+   "return_pct": 191.11,
+   "max_drawdown_pct": 77.04,
+   "price_change_pct": 192.93,
+   "first_open": 28923.63,
+   "last_close": 84724.58
+  },
+  "out_of_sample": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201,
+   "return_pct": -42.07,
+   "max_drawdown_pct": 66.3,
+   "price_change_pct": -41.71,
+   "first_open": 84724.58,
+   "last_close": 49382.95
+  }
+ },
+ "ETH": {
+  "full": {
+   "start": "2021-01-01 00:00",
+   "end": "2026-12-31 20:00",
+   "bars": 13146,
+   "warmup_bars_prepended": 0,
+   "return_pct": 115.87,
+   "max_drawdown_pct": 81.12,
+   "price_change_pct": 117.22,
+   "first_open": 736.42,
+   "last_close": 1599.62
+  },
+  "in_sample": {
+   "start": "2021-01-01 00:00",
+   "end": "2025-03-14 12:00",
+   "bars": 9202,
+   "warmup_bars_prepended": 0,
+   "return_pct": 159.4,
+   "max_drawdown_pct": 81.12,
+   "price_change_pct": 161.02,
+   "first_open": 736.42,
+   "last_close": 1922.2
+  },
+  "out_of_sample": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201,
+   "return_pct": -17.3,
+   "max_drawdown_pct": 73.35,
+   "price_change_pct": -16.78,
+   "first_open": 1922.2,
+   "last_close": 1599.62
+  }
+ },
+ "SOL": {
+  "full": {
+   "start": "2021-01-01 00:00",
+   "end": "2026-12-31 20:00",
+   "bars": 13146,
+   "warmup_bars_prepended": 0,
+   "return_pct": 3839.54,
+   "max_drawdown_pct": 96.6,
+   "price_change_pct": 3864.08,
+   "first_open": 1.5088,
+   "last_close": 59.81
+  },
+  "in_sample": {
+   "start": "2021-01-01 00:00",
+   "end": "2025-03-14 12:00",
+   "bars": 9202,
+   "warmup_bars_prepended": 0,
+   "return_pct": 8602.42,
+   "max_drawdown_pct": 96.6,
+   "price_change_pct": 8656.63,
+   "first_open": 1.5088,
+   "last_close": 132.12
+  },
+  "out_of_sample": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201,
+   "return_pct": -55.01,
+   "max_drawdown_pct": 78.39,
+   "price_change_pct": -54.73,
+   "first_open": 132.13,
+   "last_close": 59.81
+  }
+ },
+ "XAUUSD": {
+  "full": {
+   "start": "2022-01-02 23:00",
+   "end": "2026-12-31 21:00",
+   "bars": 29567,
+   "warmup_bars_prepended": 0,
+   "return_pct": 95.54,
+   "max_drawdown_pct": 38.06,
+   "price_change_pct": 95.62,
+   "first_open": 1828.604,
+   "last_close": 3577.098
+  },
+  "in_sample": {
+   "start": "2022-01-02 23:00",
+   "end": "2025-07-02 14:00",
+   "bars": 20696,
+   "warmup_bars_prepended": 0,
+   "return_pct": 82.73,
+   "max_drawdown_pct": 21.88,
+   "price_change_pct": 82.8,
+   "first_open": 1828.604,
+   "last_close": 3342.755
+  },
+  "out_of_sample": {
+   "start": "2025-07-02 15:00",
+   "end": "2026-12-31 21:00",
+   "bars": 8871,
+   "warmup_bars_prepended": 201,
+   "return_pct": 6.97,
+   "max_drawdown_pct": 38.06,
+   "price_change_pct": 7.01,
+   "first_open": 3342.675,
+   "last_close": 3577.098
+  }
+ }
+}

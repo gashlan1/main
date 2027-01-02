@@ -1,0 +1,275 @@
+{
+ "BTC": {
+  "pick": {
+   "stop_atr": 2.5,
+   "target_atr": 3.0,
+   "rsi_dip": 40
+  },
+  "pick_tier": 2,
+  "window": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201
+  },
+  "pick_oos": {
+   "trades": 22,
+   "return_pct": -3.92,
+   "max_drawdown_pct": 4.51,
+   "win_rate_pct": 31.8,
+   "profit_factor": 0.68,
+   "avg_trade": -10.2,
+   "final_equity": 9608.06,
+   "too_few_trades": true
+  },
+  "baseline_oos": {
+   "trades": 22,
+   "return_pct": -2.3,
+   "max_drawdown_pct": 3.58,
+   "win_rate_pct": 31.8,
+   "profit_factor": 0.91,
+   "avg_trade": -2.76,
+   "final_equity": 9769.66,
+   "exits": {
+    "stop": 11,
+    "target": 6,
+    "trend_break": 5
+   },
+   "too_few_trades": true
+  }
+ },
+ "ETH": {
+  "pick": {
+   "stop_atr": 2.5,
+   "target_atr": 3.0,
+   "rsi_dip": 45
+  },
+  "pick_tier": 2,
+  "window": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201
+  },
+  "pick_oos": {
+   "trades": 39,
+   "return_pct": -9.02,
+   "max_drawdown_pct": 12.36,
+   "win_rate_pct": 33.3,
+   "profit_factor": 0.64,
+   "avg_trade": -16.48,
+   "final_equity": 9097.71,
+   "too_few_trades": false
+  },
+  "baseline_oos": {
+   "trades": 23,
+   "return_pct": -5.62,
+   "max_drawdown_pct": 8.84,
+   "win_rate_pct": 26.1,
+   "profit_factor": 0.66,
+   "avg_trade": -17.15,
+   "final_equity": 9437.84,
+   "exits": {
+    "stop": 15,
+    "target": 5,
+    "trend_break": 3
+   },
+   "too_few_trades": true
+  }
+ },
+ "SOL": {
+  "pick": {
+   "stop_atr": 1.5,
+   "target_atr": 6.0,
+   "rsi_dip": 45
+  },
+  "pick_tier": 2,
+  "window": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201
+  },
+  "pick_oos": {
+   "trades": 37,
+   "return_pct": -6.13,
+   "max_drawdown_pct": 9.47,
+   "win_rate_pct": 21.6,
+   "profit_factor": 0.83,
+   "avg_trade": -9.05,
+   "final_equity": 9387.42,
+   "too_few_trades": false
+  },
+  "baseline_oos": {
+   "trades": 18,
+   "return_pct": -6.13,
+   "max_drawdown_pct": 8.29,
+   "win_rate_pct": 27.8,
+   "profit_factor": 0.53,
+   "avg_trade": -27.09,
+   "final_equity": 9386.91,
+   "exits": {
+    "stop": 11,
+    "target": 4,
+    "trend_break": 3
+   },
+   "too_few_trades": true
+  }
+ },
+ "XAUUSD": {
+  "pick": {
+   "stop_atr": 2.0,
+   "target_atr": 6.0,
+   "rsi_dip": 40
+  },
+  "pick_tier": 2,
+  "window": {
+   "start": "2025-07-02 15:00",
+   "end": "2026-12-31 21:00",
+   "bars": 8871,
+   "warmup_bars_prepended": 201
+  },
+  "pick_oos": {
+   "trades": 45,
+   "return_pct": -0.46,
+   "max_drawdown_pct": 5.08,
+   "win_rate_pct": 35.6,
+   "profit_factor": 1.02,
+   "avg_trade": 0.35,
+   "final_equity": 9953.53,
+   "too_few_trades": false
+  },
+  "baseline_oos": {
+   "trades": 46,
+   "return_pct": -3.49,
+   "max_drawdown_pct": 7.38,
+   "win_rate_pct": 32.6,
+   "profit_factor": 0.8,
+   "avg_trade": -5.76,
+   "final_equity": 9651.18,
+   "exits": {
+    "stop": 32,
+    "target": 10,
+    "trend_break": 4
+   },
+   "too_few_trades": false
+  }
+ },
+ "CRYPTO_POOLED/BTC": {
+  "pick": {
+   "stop_atr": 2.5,
+   "target_atr": 3.0,
+   "rsi_dip": 45
+  },
+  "pick_tier": 1,
+  "window": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201
+  },
+  "pick_oos": {
+   "trades": 39,
+   "return_pct": -6.36,
+   "max_drawdown_pct": 8.18,
+   "win_rate_pct": 33.3,
+   "profit_factor": 0.72,
+   "avg_trade": -8.71,
+   "final_equity": 9363.58,
+   "too_few_trades": false
+  },
+  "baseline_oos": {
+   "trades": 22,
+   "return_pct": -2.3,
+   "max_drawdown_pct": 3.58,
+   "win_rate_pct": 31.8,
+   "profit_factor": 0.91,
+   "avg_trade": -2.76,
+   "final_equity": 9769.66,
+   "exits": {
+    "stop": 11,
+    "target": 6,
+    "trend_break": 5
+   },
+   "too_few_trades": true
+  }
+ },
+ "CRYPTO_POOLED/ETH": {
+  "pick": {
+   "stop_atr": 2.5,
+   "target_atr": 3.0,
+   "rsi_dip": 45
+  },
+  "pick_tier": 1,
+  "window": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201
+  },
+  "pick_oos": {
+   "trades": 39,
+   "return_pct": -9.02,
+   "max_drawdown_pct": 12.36,
+   "win_rate_pct": 33.3,
+   "profit_factor": 0.64,
+   "avg_trade": -16.48,
+   "final_equity": 9097.71,
+   "too_few_trades": false
+  },
+  "baseline_oos": {
+   "trades": 23,
+   "return_pct": -5.62,
+   "max_drawdown_pct": 8.84,
+   "win_rate_pct": 26.1,
+   "profit_factor": 0.66,
+   "avg_trade": -17.15,
+   "final_equity": 9437.84,
+   "exits": {
+    "stop": 15,
+    "target": 5,
+    "trend_break": 3
+   },
+   "too_few_trades": true
+  }
+ },
+ "CRYPTO_POOLED/SOL": {
+  "pick": {
+   "stop_atr": 2.5,
+   "target_atr": 3.0,
+   "rsi_dip": 45
+  },
+  "pick_tier": 1,
+  "window": {
+   "start": "2025-03-14 16:00",
+   "end": "2026-12-31 20:00",
+   "bars": 3944,
+   "warmup_bars_prepended": 201
+  },
+  "pick_oos": {
+   "trades": 34,
+   "return_pct": -7.88,
+   "max_drawdown_pct": 10.49,
+   "win_rate_pct": 29.4,
+   "profit_factor": 0.65,
+   "avg_trade": -17.06,
+   "final_equity": 9212.21,
+   "too_few_trades": false
+  },
+  "baseline_oos": {
+   "trades": 18,
+   "return_pct": -6.13,
+   "max_drawdown_pct": 8.29,
+   "win_rate_pct": 27.8,
+   "profit_factor": 0.53,
+   "avg_trade": -27.09,
+   "final_equity": 9386.91,
+   "exits": {
+    "stop": 11,
+    "target": 4,
+    "trend_break": 3
+   },
+   "too_few_trades": true
+  }
+ }
+}

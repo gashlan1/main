@@ -1,0 +1,378 @@
+{
+ "BTC": {
+  "daily_bars": 2191,
+  "fee_pct": 0.31,
+  "split_bar": "2025-03-14 16:00",
+  "windows": {
+   "full": {
+    "sma200": {
+     "return_pct": 84.43,
+     "cagr_pct": 10.75,
+     "max_drawdown_pct": 36.79,
+     "round_trips": 25,
+     "open_at_end": false,
+     "time_long_pct": 48.3,
+     "days": 2191
+    },
+    "sma200+mom": {
+     "return_pct": 108.49,
+     "cagr_pct": 13.04,
+     "max_drawdown_pct": 38.79,
+     "round_trips": 28,
+     "open_at_end": false,
+     "time_long_pct": 43.1,
+     "days": 2191
+    },
+    "buy_and_hold": {
+     "return_pct": 69.68,
+     "max_drawdown_pct": 76.63
+    },
+    "pullback_bot": {
+     "return_pct": -2.96,
+     "max_drawdown_pct": 8.79,
+     "trades": 71
+    }
+   },
+   "in-sample": {
+    "sma200": {
+     "return_pct": 86.93,
+     "cagr_pct": 16.08,
+     "max_drawdown_pct": 36.79,
+     "round_trips": 17,
+     "open_at_end": true,
+     "time_long_pct": 50.5,
+     "days": 1533
+    },
+    "sma200+mom": {
+     "return_pct": 98.7,
+     "cagr_pct": 17.79,
+     "max_drawdown_pct": 38.79,
+     "round_trips": 26,
+     "open_at_end": false,
+     "time_long_pct": 46.0,
+     "days": 1533
+    },
+    "buy_and_hold": {
+     "return_pct": 178.71,
+     "max_drawdown_pct": 76.63
+    },
+    "pullback_bot": {
+     "return_pct": -0.67,
+     "max_drawdown_pct": 8.79,
+     "trades": 49
+    }
+   },
+   "out-of-sample": {
+    "sma200": {
+     "return_pct": -1.03,
+     "cagr_pct": -0.57,
+     "max_drawdown_pct": 20.85,
+     "round_trips": 8,
+     "open_at_end": false,
+     "time_long_pct": 43.2,
+     "days": 658
+    },
+    "sma200+mom": {
+     "return_pct": 4.93,
+     "cagr_pct": 2.71,
+     "max_drawdown_pct": 18.24,
+     "round_trips": 2,
+     "open_at_end": false,
+     "time_long_pct": 36.5,
+     "days": 658
+    },
+    "buy_and_hold": {
+     "return_pct": -39.5,
+     "max_drawdown_pct": 65.44
+    },
+    "pullback_bot": {
+     "return_pct": -2.3,
+     "max_drawdown_pct": 3.58,
+     "trades": 22
+    }
+   }
+  }
+ },
+ "ETH": {
+  "daily_bars": 2191,
+  "fee_pct": 0.31,
+  "split_bar": "2025-03-14 16:00",
+  "windows": {
+   "full": {
+    "sma200": {
+     "return_pct": 179.0,
+     "cagr_pct": 18.66,
+     "max_drawdown_pct": 42.9,
+     "round_trips": 15,
+     "open_at_end": false,
+     "time_long_pct": 43.6,
+     "days": 2191
+    },
+    "sma200+mom": {
+     "return_pct": 101.38,
+     "cagr_pct": 12.38,
+     "max_drawdown_pct": 36.04,
+     "round_trips": 25,
+     "open_at_end": false,
+     "time_long_pct": 39.1,
+     "days": 2191
+    },
+    "buy_and_hold": {
+     "return_pct": 115.87,
+     "max_drawdown_pct": 79.3
+    },
+    "pullback_bot": {
+     "return_pct": -4.72,
+     "max_drawdown_pct": 11.76,
+     "trades": 63
+    }
+   },
+   "in-sample": {
+    "sma200": {
+     "return_pct": 168.61,
+     "cagr_pct": 26.56,
+     "max_drawdown_pct": 36.24,
+     "round_trips": 8,
+     "open_at_end": false,
+     "time_long_pct": 48.5,
+     "days": 1533
+    },
+    "sma200+mom": {
+     "return_pct": 58.66,
+     "cagr_pct": 11.63,
+     "max_drawdown_pct": 36.04,
+     "round_trips": 21,
+     "open_at_end": false,
+     "time_long_pct": 42.3,
+     "days": 1533
+    },
+    "buy_and_hold": {
+     "return_pct": 151.63,
+     "max_drawdown_pct": 79.3
+    },
+    "pullback_bot": {
+     "return_pct": 0.95,
+     "max_drawdown_pct": 5.38,
+     "trades": 40
+    }
+   },
+   "out-of-sample": {
+    "sma200": {
+     "return_pct": 3.87,
+     "cagr_pct": 2.13,
+     "max_drawdown_pct": 42.9,
+     "round_trips": 7,
+     "open_at_end": false,
+     "time_long_pct": 32.2,
+     "days": 658
+    },
+    "sma200+mom": {
+     "return_pct": 26.93,
+     "cagr_pct": 14.17,
+     "max_drawdown_pct": 30.22,
+     "round_trips": 4,
+     "open_at_end": false,
+     "time_long_pct": 31.5,
+     "days": 658
+    },
+    "buy_and_hold": {
+     "return_pct": -14.74,
+     "max_drawdown_pct": 72.48
+    },
+    "pullback_bot": {
+     "return_pct": -5.62,
+     "max_drawdown_pct": 8.84,
+     "trades": 23
+    }
+   }
+  }
+ },
+ "SOL": {
+  "daily_bars": 2191,
+  "fee_pct": 0.31,
+  "split_bar": "2025-03-14 16:00",
+  "windows": {
+   "full": {
+    "sma200": {
+     "return_pct": 1247.81,
+     "cagr_pct": 54.31,
+     "max_drawdown_pct": 67.18,
+     "round_trips": 22,
+     "open_at_end": false,
+     "time_long_pct": 41.9,
+     "days": 2191
+    },
+    "sma200+mom": {
+     "return_pct": 363.3,
+     "cagr_pct": 29.14,
+     "max_drawdown_pct": 74.55,
+     "round_trips": 32,
+     "open_at_end": false,
+     "time_long_pct": 34.7,
+     "days": 2191
+    },
+    "buy_and_hold": {
+     "return_pct": 3839.54,
+     "max_drawdown_pct": 96.27
+    },
+    "pullback_bot": {
+     "return_pct": -10.97,
+     "max_drawdown_pct": 16.73,
+     "trades": 79
+    }
+   },
+   "in-sample": {
+    "sma200": {
+     "return_pct": 1398.27,
+     "cagr_pct": 90.67,
+     "max_drawdown_pct": 67.18,
+     "round_trips": 18,
+     "open_at_end": false,
+     "time_long_pct": 47.4,
+     "days": 1533
+    },
+    "sma200+mom": {
+     "return_pct": 485.19,
+     "cagr_pct": 52.38,
+     "max_drawdown_pct": 74.55,
+     "round_trips": 26,
+     "open_at_end": false,
+     "time_long_pct": 37.6,
+     "days": 1533
+    },
+    "buy_and_hold": {
+     "return_pct": 8026.08,
+     "max_drawdown_pct": 96.27
+    },
+    "pullback_bot": {
+     "return_pct": -5.16,
+     "max_drawdown_pct": 10.23,
+     "trades": 61
+    }
+   },
+   "out-of-sample": {
+    "sma200": {
+     "return_pct": -10.04,
+     "cagr_pct": -5.71,
+     "max_drawdown_pct": 33.11,
+     "round_trips": 4,
+     "open_at_end": false,
+     "time_long_pct": 29.0,
+     "days": 658
+    },
+    "sma200+mom": {
+     "return_pct": -20.83,
+     "cagr_pct": -12.18,
+     "max_drawdown_pct": 36.69,
+     "round_trips": 6,
+     "open_at_end": false,
+     "time_long_pct": 27.8,
+     "days": 658
+    },
+    "buy_and_hold": {
+     "return_pct": -51.82,
+     "max_drawdown_pct": 78.1
+    },
+    "pullback_bot": {
+     "return_pct": -6.13,
+     "max_drawdown_pct": 8.29,
+     "trades": 18
+    }
+   }
+  }
+ },
+ "XAUUSD": {
+  "daily_bars": 1290,
+  "fee_pct": 0.02,
+  "split_bar": "2025-07-02 15:00",
+  "windows": {
+   "full": {
+    "sma200": {
+     "return_pct": 119.62,
+     "cagr_pct": 17.07,
+     "max_drawdown_pct": 22.55,
+     "round_trips": 11,
+     "open_at_end": false,
+     "time_long_pct": 67.8,
+     "days": 1290
+    },
+    "sma200+mom": {
+     "return_pct": 132.38,
+     "cagr_pct": 18.4,
+     "max_drawdown_pct": 20.09,
+     "round_trips": 8,
+     "open_at_end": false,
+     "time_long_pct": 63.6,
+     "days": 1290
+    },
+    "buy_and_hold": {
+     "return_pct": 95.57,
+     "max_drawdown_pct": 36.12
+    },
+    "pullback_bot": {
+     "return_pct": -6.57,
+     "max_drawdown_pct": 7.89,
+     "trades": 169
+    }
+   },
+   "in-sample": {
+    "sma200": {
+     "return_pct": 71.43,
+     "cagr_pct": 16.7,
+     "max_drawdown_pct": 9.06,
+     "round_trips": 10,
+     "open_at_end": true,
+     "time_long_pct": 69.7,
+     "days": 902
+    },
+    "sma200+mom": {
+     "return_pct": 76.41,
+     "cagr_pct": 17.66,
+     "max_drawdown_pct": 7.99,
+     "round_trips": 6,
+     "open_at_end": true,
+     "time_long_pct": 66.1,
+     "days": 902
+    },
+    "buy_and_hold": {
+     "return_pct": 82.49,
+     "max_drawdown_pct": 20.4
+    },
+    "pullback_bot": {
+     "return_pct": -3.2,
+     "max_drawdown_pct": 5.61,
+     "trades": 123
+    }
+   },
+   "out-of-sample": {
+    "sma200": {
+     "return_pct": 27.66,
+     "cagr_pct": 17.71,
+     "max_drawdown_pct": 22.55,
+     "round_trips": 2,
+     "open_at_end": false,
+     "time_long_pct": 63.1,
+     "days": 388
+    },
+    "sma200+mom": {
+     "return_pct": 31.25,
+     "cagr_pct": 19.91,
+     "max_drawdown_pct": 20.09,
+     "round_trips": 3,
+     "open_at_end": false,
+     "time_long_pct": 57.7,
+     "days": 388
+    },
+    "buy_and_hold": {
+     "return_pct": 7.12,
+     "max_drawdown_pct": 36.12
+    },
+    "pullback_bot": {
+     "return_pct": -3.49,
+     "max_drawdown_pct": 7.38,
+     "trades": 46
+    }
+   }
+  }
+ }
+}
